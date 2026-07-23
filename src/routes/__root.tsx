@@ -16,19 +16,19 @@ import { SiteFooter } from "../components/site-footer";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-white px-6 md:px-12">
+    <div className="flex min-h-screen items-center justify-center bg-[color:var(--vla-black)] px-6 md:px-12 text-white">
       <div className="max-w-md text-center">
-        <div className="font-display text-[88px] leading-none text-[color:var(--charcoal)]">404</div>
-        <h2 className="font-display mt-6 text-[28px] text-[color:var(--charcoal)]">Page not found</h2>
-        <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-muted)]">
+        <div className="font-display text-[88px] leading-none">404</div>
+        <h2 className="font-display mt-6 text-[28px]">Page not found</h2>
+        <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)]">
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-8">
           <Link
             to="/"
-            className="inline-flex items-center justify-center bg-[color:var(--gold)] px-7 py-[14px] text-[15px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--charcoal)] hover:text-[color:var(--gold)]"
+            className="inline-flex items-center justify-center bg-white px-7 py-[14px] text-[15px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--gold)]"
           >
-            Go home
+            Go home ↗
           </Link>
         </div>
       </div>
@@ -44,12 +44,12 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-white px-6 md:px-12">
+    <div className="flex min-h-screen items-center justify-center bg-[color:var(--vla-black)] px-6 md:px-12 text-white">
       <div className="max-w-md text-center">
-        <h1 className="font-display text-[28px] text-[color:var(--charcoal)]">
+        <h1 className="font-display text-[28px]">
           This page didn't load
         </h1>
-        <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-muted)]">
+        <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)]">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -58,13 +58,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center bg-[color:var(--gold)] px-7 py-[14px] text-[15px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--charcoal)] hover:text-[color:var(--gold)]"
+            className="inline-flex items-center justify-center bg-white px-7 py-[14px] text-[15px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--gold)]"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center border border-[color:var(--charcoal)] px-7 py-[14px] text-[15px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--charcoal)] hover:text-white"
+            className="inline-flex items-center justify-center border border-[color:var(--line-dark)] px-7 py-[14px] text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-[color:var(--charcoal)]"
           >
             Go home
           </a>
@@ -95,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Gloock&family=Montserrat:wght@400;500;600&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -123,7 +123,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex min-h-screen flex-col bg-white text-[color:var(--charcoal)]">
+      <div className="flex min-h-screen flex-col bg-[color:var(--vla-black)] text-white">
         <SiteNav />
         <main className="flex-1">
           <Outlet />
