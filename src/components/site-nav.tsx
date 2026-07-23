@@ -34,7 +34,7 @@ export function SiteNav() {
         scrolled ? "py-2" : "py-4"
       }`}
     >
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 md:px-12">
         <Link to="/" className="flex items-center" aria-label="Visionnaire Leadership Academy — home">
           <span className="font-display text-[18px] leading-none text-[color:var(--charcoal)]">
             Visionnaire Leadership Academy
@@ -61,12 +61,12 @@ export function SiteNav() {
               )}
             </Link>
           ))}
-          <a
-            href="#contact"
-            className="ml-2 inline-flex items-center justify-center bg-[color:var(--gold)] px-6 py-3 text-[14px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--charcoal)] hover:text-[color:var(--gold)]"
+          <Link
+            to="/contact"
+            className="ml-2 inline-flex items-center justify-center bg-[color:var(--gold)] px-7 py-[14px] text-[15px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--charcoal)] hover:text-[color:var(--gold)]"
           >
             Book a discovery call
-          </a>
+          </Link>
         </nav>
 
         <button
@@ -104,13 +104,13 @@ export function SiteNav() {
                 {l.label}
               </Link>
             ))}
-            <a
-              href="#contact"
+            <Link
+              to="/contact"
               onClick={() => setOpen(false)}
-              className="mt-4 inline-flex w-fit items-center justify-center bg-[color:var(--gold)] px-6 py-3 text-[14px] font-semibold text-[color:var(--charcoal)]"
+              className="mt-4 inline-flex w-fit items-center justify-center bg-[color:var(--gold)] px-7 py-[14px] text-[15px] font-semibold text-[color:var(--charcoal)]"
             >
               Book a discovery call
-            </a>
+            </Link>
           </nav>
         </div>
       )}

@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 
 export function SiteFooter() {
   return (
-    <footer id="contact" className="bg-[color:var(--charcoal)] text-white">
-      <div className="mx-auto grid max-w-[1200px] gap-12 px-6 py-20 md:grid-cols-12">
+    <footer className="bg-[color:var(--charcoal)] text-white">
+      <div className="mx-auto grid max-w-[1200px] gap-12 px-6 py-20 md:grid-cols-12 md:px-12">
         <div className="md:col-span-5">
           <div className="font-display text-[22px] leading-none">Visionnaire Leadership Academy</div>
           <p className="mt-6 max-w-[420px] text-[15px] leading-[1.7] text-[color:var(--text-muted-dark)]">
@@ -80,8 +80,8 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-[color:var(--gold)]/40">
-        <div className="mx-auto max-w-[1200px] px-6 py-6 text-[13px] text-[color:var(--text-muted-dark)]">
+      <div className="border-t border-[color:var(--line-dark)]">
+        <div className="mx-auto max-w-[1200px] px-6 py-6 text-[13px] text-[color:var(--text-muted-dark)] md:px-12">
           © 2026 Visionnaire Leadership Academy. All rights reserved.
         </div>
       </div>
