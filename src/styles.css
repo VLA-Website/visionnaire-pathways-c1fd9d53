@@ -5,17 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * VLA Design System — premium consulting.
+ * Charcoal + white do 95% of the work. Gold is a scalpel.
+ * Corners are square everywhere. No shadows. Hairline borders only.
  */
 
 @theme inline {
@@ -59,10 +51,29 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-charcoal: var(--charcoal);
+  --color-bone: var(--bone);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-line: var(--line);
+  --color-line-dark: var(--line-dark);
+  --color-text-muted: var(--text-muted);
+  --color-text-muted-dark: var(--text-muted-dark);
+  --font-display: "Gloock", serif;
+  --font-sans: "Montserrat", sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0;
+  --charcoal: #1F2020;
+  --bone: #F7F6F2;
+  --gold: #FFCC00;
+  --gold-ink: #7A6100;
+  --line: #E4E3DE;
+  --line-dark: rgba(255,255,255,0.14);
+  --text-muted: #5C5C5A;
+  --text-muted-dark: rgba(255,255,255,0.72);
+
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
   --card: oklch(1 0 0);
@@ -138,7 +149,28 @@
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: #FFFFFF;
+    color: #1F2020;
+    font-family: "Montserrat", sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #1F2020;
+  }
+}
+
+@utility font-display {
+  font-family: "Gloock", serif;
+  font-weight: 400;
+}
+
+@utility hairline {
+  border-color: #E4E3DE;
+}
+
+@utility hairline-dark {
+  border-color: rgba(255,255,255,0.14);
 }
