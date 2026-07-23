@@ -5,9 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * VLA Design System — premium consulting.
- * Charcoal + white do 95% of the work. Gold is a scalpel.
- * Corners are square everywhere. No shadows. Hairline borders only.
+ * VLA Design System v2 — dark-dominant premium consulting.
+ * Near-black + charcoal do 95% of the work. Bone/white are relief only.
+ * Gold is a whisper. Corners square. Hairlines, no shadows.
  */
 
 @theme inline {
@@ -52,27 +52,38 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-charcoal: var(--charcoal);
+  --color-charcoal-deep: var(--charcoal-deep);
+  --color-charcoal-raised: var(--charcoal-raised);
+  --color-black: var(--vla-black);
   --color-bone: var(--bone);
   --color-gold: var(--gold);
+  --color-gold-chrome: var(--gold-chrome);
   --color-gold-ink: var(--gold-ink);
   --color-line: var(--line);
   --color-line-dark: var(--line-dark);
   --color-text-muted: var(--text-muted);
-  --color-text-muted-dark: var(--text-muted-dark);
-  --font-display: "Gloock", serif;
-  --font-sans: "Montserrat", sans-serif;
+  --color-text-dim: var(--text-dim);
+  --color-text-faint: var(--text-faint);
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Geist", sans-serif;
+  --font-mono: "Geist Mono", monospace;
 }
 
 :root {
   --radius: 0;
+  --vla-black: #0E0E0E;
   --charcoal: #1F2020;
+  --charcoal-deep: #141515;
+  --charcoal-raised: #262726;
   --bone: #F7F6F2;
   --gold: #FFCC00;
+  --gold-chrome: #C9A227;
   --gold-ink: #7A6100;
   --line: #E4E3DE;
-  --line-dark: rgba(255,255,255,0.14);
+  --line-dark: rgba(255,255,255,0.10);
   --text-muted: #5C5C5A;
-  --text-muted-dark: rgba(255,255,255,0.72);
+  --text-dim: rgba(255,255,255,0.62);
+  --text-faint: rgba(255,255,255,0.40);
 
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
@@ -149,23 +160,36 @@
   }
 
   body {
-    background-color: #FFFFFF;
-    color: #1F2020;
-    font-family: "Montserrat", sans-serif;
+    background-color: #0E0E0E;
+    color: #FFFFFF;
+    font-family: "Geist", sans-serif;
     font-size: 17px;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    color: #1F2020;
-    line-height: 1.1;
+    color: inherit;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    line-height: 1.0;
   }
 }
 
 @utility font-display {
-  font-family: "Gloock", serif;
-  font-weight: 400;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+}
+
+@utility font-mono {
+  font-family: "Geist Mono", monospace;
+}
+
+@utility eyebrow {
+  font-family: "Geist Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
 }
 
 @utility hairline {
@@ -173,5 +197,5 @@
 }
 
 @utility hairline-dark {
-  border-color: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.10);
 }

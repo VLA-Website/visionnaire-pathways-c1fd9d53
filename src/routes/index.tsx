@@ -3,272 +3,439 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Visionnaire Leadership Academy — Formation begins with the system" },
+      { title: "Visionnaire Leadership Academy — Design the system. Form the leader." },
       {
         name: "description",
         content:
-          "Leadership advisory and formation firm for corporations, boards, investors, and institutions. We build leadership capacity by working on the system before the individual.",
+          "A leadership advisory and formation firm. We build the leadership a system can hold: forming the structure before the people inside it, so change actually lasts.",
       },
       { property: "og:title", content: "Visionnaire Leadership Academy" },
       {
         property: "og:description",
         content:
-          "Leadership advisory and formation firm for corporations, boards, investors, and institutions.",
+          "Leadership advisory and formation for corporations, boards, investors, and institutions.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
 });
 
-const Eyebrow = ({ children }: { children: React.ReactNode }) => (
-  <div className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[color:var(--gold-ink)]">
+/* ------------------------------ Primitives ------------------------------ */
+
+const Container = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
+  <div className={`mx-auto w-full max-w-[1240px] px-6 md:px-12 ${className}`}>{children}</div>
+);
+
+const Eyebrow = ({
+  children,
+  tone = "gold",
+}: {
+  children: React.ReactNode;
+  tone?: "gold" | "faint" | "ink";
+}) => (
+  <div
+    className={`eyebrow ${
+      tone === "gold"
+        ? "text-[color:var(--gold)]"
+        : tone === "ink"
+          ? "text-[color:var(--gold-ink)]"
+          : "text-[color:var(--text-faint)]"
+    }`}
+  >
     {children}
   </div>
 );
 
-const EyebrowDark = ({ children }: { children: React.ReactNode }) => (
-  <div className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[color:var(--gold)]">
-    {children}
-  </div>
+const PrimaryDark = ({ to, children }: { to: string; children: React.ReactNode }) => (
+  <Link
+    to={to}
+    className="inline-flex items-center gap-2 bg-white px-6 py-[14px] text-[14px] font-medium text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--gold)]"
+  >
+    {children} <span aria-hidden>↗</span>
+  </Link>
 );
 
-const offerings = [
-  {
-    title: "Transition Leadership Advisory",
-    body: "Steadying the leadership team through acquisitions, mergers, and post-deal integration, when the instability window opens.",
-  },
-  {
-    title: "Leadership Capability Development",
-    body: "Structured development inside the organization, anchored by the Visionnaire Leadership Immersion.",
-  },
-  {
-    title: "Strategic Leadership & Culture Transformation",
-    body: "Organization-wide leadership and culture change, run as one governed, measured mandate.",
-  },
-  {
-    title: "Embedded Leadership Advisory Retainer",
-    body: "A standing strategic partner to a CEO, CHRO, or board — counsel close enough to be useful the moment a decision surfaces.",
-  },
-];
+const SecondaryDark = ({ to, children }: { to: string; children: React.ReactNode }) => (
+  <Link
+    to={to}
+    className="inline-flex items-center gap-2 border border-[color:var(--line-dark)] px-6 py-[14px] text-[14px] font-medium text-white transition-colors duration-200 hover:border-white hover:bg-white/5"
+  >
+    {children} <span aria-hidden>↗</span>
+  </Link>
+);
 
-const methodology = [
-  { label: "Systems before individuals", body: "We diagnose the leadership architecture before designing any intervention for the people inside it." },
-  { label: "Formation over instruction", body: "We do not lecture people into change; we work with them until they become leaders." },
-  { label: "Named, structured frameworks", body: "Every engagement runs on a documented method, not personality-led facilitation." },
-  { label: "Pattern recognition", body: "We build the capacity to see patterns in an organization, a team, and oneself, then act on them." },
-  { label: "Rigour and accountability", body: "Interventions built to be measured, evaluated, and iterated, not experienced once and forgotten." },
-];
+/* -------------------------------- Hero SVG ------------------------------ */
+
+function HeroObject() {
+  // PLACEHOLDER: swap for 3D chrome render later.
+  return (
+    <svg
+      viewBox="0 0 600 600"
+      className="h-full w-full [animation:vla-drift_60s_linear_infinite]"
+      aria-hidden
+    >
+      <defs>
+        <style>{`@keyframes vla-drift { to { transform: rotate(360deg); transform-origin: 300px 300px; } }`}</style>
+      </defs>
+      {/* faint crosshair */}
+      <line x1="0" y1="300" x2="600" y2="300" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+      <line x1="300" y1="0" x2="300" y2="600" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+      {/* outer gold-chrome rings */}
+      {[280, 240, 200, 160, 120].map((r, i) => (
+        <circle
+          key={r}
+          cx="300"
+          cy="300"
+          r={r}
+          fill="none"
+          stroke="#C9A227"
+          strokeWidth="1"
+          opacity={0.15 + i * 0.05}
+        />
+      ))}
+      {/* bright inner gold ring */}
+      <circle cx="300" cy="300" r="80" fill="none" stroke="#FFCC00" strokeWidth="1.5" opacity="0.9" />
+      <circle cx="300" cy="300" r="60" fill="none" stroke="#FFCC00" strokeWidth="0.75" opacity="0.5" />
+      {/* center dot */}
+      <circle cx="300" cy="300" r="6" fill="#FFCC00" />
+    </svg>
+  );
+}
+
+/* ---------------------------------- Page -------------------------------- */
 
 function Home() {
   return (
     <>
-      {/* 1. Hero */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:px-12 md:py-[120px]">
-          <div className="grid gap-12 md:grid-cols-12">
-            <div className="md:col-span-1 hidden md:flex">
-              <div className="mt-2 h-24 w-px bg-[color:var(--gold)]" aria-hidden />
+      {/* 1. HERO */}
+      <section className="relative min-h-screen overflow-hidden bg-[color:var(--vla-black)]">
+        {/* vertical grid lines */}
+        <div className="pointer-events-none absolute inset-0">
+          <Container className="relative h-full">
+            <div className="relative h-full">
+              {[25, 50, 75].map((p) => (
+                <div
+                  key={p}
+                  className="absolute top-0 h-full w-px bg-[color:var(--line-dark)]"
+                  style={{ left: `${p}%` }}
+                />
+              ))}
             </div>
-            <div className="md:col-span-10">
-              <Eyebrow>Leadership advisory & formation firm</Eyebrow>
-              <h1 className="font-display mt-8 text-[44px] leading-[1.05] md:text-[68px]">
-                Formation begins with the system, not the individual.
-              </h1>
-              <p className="mt-8 max-w-[680px] text-[17px] leading-[1.6] text-[color:var(--charcoal)] md:text-[20px]">
-                Visionnaire Leadership Academy works with corporations, boards, investors, and
-                institutions to build the leadership capacity organizations need to perform under
-                pressure, navigate change, and compete at scale.
-              </p>
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center justify-center bg-[color:var(--gold)] px-7 py-[14px] text-[15px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--charcoal)] hover:text-[color:var(--gold)]"
-                >
-                  Book a discovery call
-                </Link>
-                <a
-                  href="#offerings"
-                  className="inline-flex items-center justify-center border border-[color:var(--charcoal)] px-7 py-[14px] text-[15px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--charcoal)] hover:text-white"
-                >
-                  Explore our offerings
-                </a>
+          </Container>
+        </div>
+
+        {/* rotated edge labels */}
+        <div className="pointer-events-none absolute left-4 top-1/2 hidden -translate-y-1/2 rotate-180 md:block [writing-mode:vertical-rl]">
+          <span className="eyebrow text-[color:var(--text-faint)]">LinkedIn +</span>
+          <span className="eyebrow ml-6 text-[color:var(--text-faint)]">Instagram +</span>
+        </div>
+        <div className="pointer-events-none absolute bottom-6 right-6 hidden md:block">
+          <span className="eyebrow text-[color:var(--text-faint)]">Scroll down</span>
+        </div>
+
+        <Container className="relative flex min-h-screen flex-col justify-between pt-28 pb-16">
+          {/* Top row: split H1 upper-left + stat callout upper-right */}
+          <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-12">
+            <h1 className="col-span-12 font-display text-[46px] leading-[0.92] tracking-tight text-white md:col-span-7 md:text-[100px]">
+              Design the system<span className="text-[color:var(--gold)]">.</span>
+            </h1>
+            <div className="col-span-12 md:col-span-4 md:col-start-9 md:text-right">
+              <div className="font-display text-[44px] leading-none text-white md:text-[60px]">1,000+</div>
+              <div className="mt-2 text-[14px] text-white">Leaders formed</div>
+              <div className="mt-1 text-[12px] text-[color:var(--text-faint)]">
+                Across corporations, boards, and institutions.
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 2. The formation problem */}
-      <section className="bg-[color:var(--charcoal)] text-white">
-        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:px-12 md:py-[120px]">
-          <EyebrowDark>Why sequence matters</EyebrowDark>
-          <div className="mt-12 max-w-[680px] space-y-8 text-[17px] leading-[1.7] text-[color:var(--text-muted-dark)] md:text-[19px]">
-            <p>
-              Conventional leadership development treats an organization as a collection of
-              individuals: train enough of them well enough, and performance follows. It seldom
-              does.
-            </p>
-            <p>
-              Leaders return from formation into the same decision rights, the same incentives, and
-              the same unspoken rules about who carries risk. The individual has changed; the
-              system has not. The system usually wins.
-            </p>
-            <blockquote className="font-display border-l border-[color:var(--gold)] pl-8 text-[28px] leading-[1.2] text-white md:text-[38px]">
-              The individual has changed; the system has not. The system usually wins.
-            </blockquote>
-            <p>
-              So we begin with the leadership system itself: how decisions get made, where
-              accountability sits, and what the structure quietly rewards. Forming people inside a
-              system that contradicts the formation is how organizations end up with well-trained
-              leaders and unchanged results.
-            </p>
+          {/* Middle: hero object with overlapping lower-right headline */}
+          <div className="relative my-8 flex flex-1 items-center justify-center">
+            <div className="relative h-[320px] w-[320px] md:h-[520px] md:w-[520px]">
+              <HeroObject />
+            </div>
+            <h2 className="pointer-events-none absolute inset-x-0 bottom-0 z-10 text-right font-display text-[42px] leading-[0.92] text-white md:text-[100px]">
+              Form the leader.
+            </h2>
           </div>
-        </div>
+
+          {/* Bottom-left: lead + buttons */}
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+            <div className="col-span-12 md:col-span-6">
+              <p className="max-w-[520px] text-[17px] leading-[1.7] text-[color:var(--text-dim)] md:text-[19px] md:leading-[1.6]">
+                We build the leadership a system can hold: forming the structure before the people
+                inside it, so change actually lasts.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <PrimaryDark to="/contact">Book a discovery call</PrimaryDark>
+                <SecondaryDark to="/offerings">Our offerings</SecondaryDark>
+              </div>
+            </div>
+          </div>
+        </Container>
       </section>
 
-      {/* 3. Offerings */}
-      <section id="offerings" className="bg-[color:var(--bone)]">
-        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:px-12 md:py-[120px]">
-          <Eyebrow>How we engage</Eyebrow>
-          <h2 className="font-display mt-6 text-[32px] leading-[1.1] md:text-[44px]">
-            Four ways we work
-          </h2>
-          <div className="mt-14 grid gap-6 md:grid-cols-2">
-            {offerings.map((o) => (
-              <article
-                key={o.title}
-                className="group relative border border-[color:var(--line)] bg-white p-8 transition-colors duration-200"
-              >
-                <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[color:var(--gold)] transition-transform duration-300 group-hover:scale-x-100" />
-                <h3 className="text-[20px] font-semibold leading-snug text-[color:var(--charcoal)] md:text-[23px]">
-                  {o.title}
-                </h3>
-                <p className="mt-4 text-[16px] leading-[1.7] text-[color:var(--text-muted)]">
-                  {o.body}
-                </p>
-                <Link
-                  to="/contact"
-                  className="mt-8 inline-flex items-center gap-2 text-[14px] font-semibold text-[color:var(--charcoal)]"
+      {/* 2. STATEMENT BAND */}
+      <section className="bg-[color:var(--charcoal-deep)] py-[72px] md:py-[130px]">
+        <Container>
+          <Eyebrow>Why sequence matters</Eyebrow>
+          <blockquote className="mt-8 max-w-[900px] font-display text-[32px] font-semibold leading-[1.1] text-white md:text-[50px]">
+            The individual has changed; the system has not. The system usually wins
+            <span className="text-[color:var(--gold)]">.</span>
+          </blockquote>
+          <p className="mt-10 max-w-[640px] text-[17px] leading-[1.7] text-[color:var(--text-dim)]">
+            So we begin with the leadership system itself: how decisions get made, where
+            accountability sits, and what the structure quietly rewards.
+          </p>
+        </Container>
+      </section>
+
+      {/* 3. CLIENT LOGOS STRIP */}
+      <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[100px]">
+        <Container>
+          <Eyebrow tone="faint">Selected engagements</Eyebrow>
+          <div className="mt-10 grid grid-cols-2 items-center gap-10 md:grid-cols-6">
+            {["client logo", "client logo", "client logo", "client logo", "client logo", "client logo"].map(
+              (label, i) => (
+                <div
+                  key={i}
+                  className="flex h-12 items-center justify-center text-[12px] uppercase tracking-[0.15em] text-white/45 transition-opacity duration-200 hover:text-white"
                 >
-                  <span className="relative">
-                    Learn more
-                    <span className="absolute -bottom-0.5 left-0 right-0 h-px origin-left scale-x-0 bg-[color:var(--gold)] transition-transform duration-200 group-hover:scale-x-100" />
-                  </span>
-                  <span aria-hidden>→</span>
-                </Link>
-              </article>
-            ))}
+                  {label}
+                </div>
+              ),
+            )}
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* 4. Methodology */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:px-12 md:py-[120px]">
+      {/* 4. OFFERINGS BENTO */}
+      <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[130px]">
+        <Container>
+          <div className="flex flex-col gap-4">
+            <Eyebrow>How we engage</Eyebrow>
+            <h2 className="max-w-[900px] font-display text-[34px] leading-[1.0] text-white md:text-[50px]">
+              Four ways we work
+            </h2>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-6 md:grid-rows-[auto_auto]">
+            {/* Large tall tile */}
+            <article className="border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 md:col-span-3 md:row-span-2">
+              <div className="mb-6 aspect-[4/3] w-full border border-[color:var(--line-dark)] bg-[color:var(--charcoal-deep)] p-2 text-[11px] uppercase tracking-[0.15em] text-[color:var(--text-faint)]">
+                image placeholder
+              </div>
+              <h3 className="font-display text-[22px] font-semibold text-white">
+                Transition Leadership Advisory
+              </h3>
+              <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)]">
+                Steadying the leadership team through acquisitions, mergers, and post-deal
+                integration, when the instability window opens.
+              </p>
+              <Link
+                to="/offerings"
+                className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] hover:underline"
+              >
+                Learn more →
+              </Link>
+            </article>
+
+            {/* Gold accent tile */}
+            <article className="bg-[color:var(--gold)] p-8 text-[color:var(--charcoal)] md:col-span-3">
+              <h3 className="font-display text-[22px] font-semibold">
+                Leadership Capability Development
+              </h3>
+              <p className="mt-4 text-[15px] leading-[1.7]">
+                Anchored by the Visionnaire Leadership Immersion.
+              </p>
+              <Link
+                to="/offerings"
+                className="mt-8 inline-flex items-center gap-2 text-[13px] font-medium text-[color:var(--charcoal)] hover:underline"
+              >
+                Learn more →
+              </Link>
+            </article>
+
+            {/* Small tile */}
+            <article className="border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 md:col-span-3">
+              <h3 className="font-display text-[22px] font-semibold text-white">
+                Strategic Leadership & Culture Transformation
+              </h3>
+              <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)]">
+                Organization-wide change, run as one governed, measured mandate.
+              </p>
+            </article>
+
+            {/* Wide bottom tile spanning full width */}
+            <article className="border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 md:col-span-6">
+              <h3 className="font-display text-[22px] font-semibold text-white">
+                Embedded Leadership Advisory Retainer
+              </h3>
+              <p className="mt-4 max-w-[820px] text-[15px] leading-[1.7] text-[color:var(--text-dim)]">
+                A standing strategic partner to a CEO, CHRO, or board — counsel close enough to be
+                useful the moment a decision surfaces.
+              </p>
+              <Link
+                to="/offerings"
+                className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] hover:underline"
+              >
+                Learn more →
+              </Link>
+            </article>
+          </div>
+        </Container>
+      </section>
+
+      {/* 5. METHODOLOGY */}
+      <section className="bg-[color:var(--charcoal-deep)] py-[72px] md:py-[130px]">
+        <Container>
           <Eyebrow>Our methodology</Eyebrow>
-          <h2 className="font-display mt-6 max-w-[900px] text-[32px] leading-[1.1] md:text-[44px]">
+          <h2 className="mt-4 max-w-[1000px] font-display text-[34px] leading-[1.0] text-white md:text-[50px]">
             Structure shapes behaviour. Behaviour follows identity.
           </h2>
-          <div className="mt-16 grid gap-x-8 gap-y-10 md:grid-cols-5">
-            {methodology.map((m, i) => (
+
+          <div className="mt-14 grid grid-cols-1 gap-0 md:grid-cols-5">
+            {[
+              {
+                t: "Systems before individuals",
+                d: "We diagnose the leadership architecture before designing any intervention for the people inside it.",
+              },
+              {
+                t: "Formation over instruction",
+                d: "We do not lecture people into change; we work with them until they become leaders.",
+              },
+              {
+                t: "Named, structured frameworks",
+                d: "Every engagement runs on a documented method, not personality-led facilitation.",
+              },
+              {
+                t: "Pattern recognition",
+                d: "The capacity to see patterns in an organization, a team, and oneself, then act on them.",
+              },
+              {
+                t: "Rigour and accountability",
+                d: "Interventions built to be measured, evaluated, and iterated, not experienced once.",
+              },
+            ].map((item, i) => (
               <div
-                key={m.label}
-                className={`border-t border-[color:var(--line)] pt-6 ${
-                  i === 0 ? "" : "md:border-l md:pl-6 md:pt-6"
+                key={item.t}
+                className={`border-t border-[color:var(--line-dark)] py-8 md:border-t-0 md:py-0 md:pl-6 md:pr-6 ${
+                  i > 0 ? "md:border-l md:border-[color:var(--line-dark)]" : ""
                 }`}
               >
-                <svg
-                  className="mb-4 h-5 w-5 text-[color:var(--gold)]"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="square"
-                  strokeLinejoin="miter"
-                  aria-hidden
-                >
-                  <path d="M3 10.5 L8 15.5 L17 5" />
-                </svg>
-                <h3 className="text-[16px] font-semibold text-[color:var(--charcoal)]">
-                  {m.label}
-                </h3>
-                <p className="mt-3 text-[14px] leading-[1.7] text-[color:var(--text-muted)]">
-                  {m.body}
+                <div className="mb-4 h-[6px] w-[6px] bg-[color:var(--gold)]" aria-hidden />
+                <h3 className="font-display text-[18px] font-semibold text-white">{item.t}</h3>
+                <p className="mt-3 text-[14px] leading-[1.7] text-[color:var(--text-dim)]">
+                  {item.d}
                 </p>
               </div>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* 5. Evidence strip */}
-      <section className="bg-[color:var(--charcoal)] text-white">
-        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:px-12 md:py-[120px]">
-          <EyebrowDark>Evidence-led</EyebrowDark>
-          <p className="font-display mt-8 max-w-[900px] text-[26px] leading-[1.3] text-white md:text-[32px]">
+      {/* 6. EVIDENCE + STATS */}
+      <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[130px]">
+        <Container>
+          <Eyebrow>Evidence-led</Eyebrow>
+          <p className="mt-6 max-w-[820px] text-[17px] leading-[1.7] text-[color:var(--text-dim)] md:text-[19px] md:leading-[1.6]">
             Our core argument is not opinion. It is supported by research on why leadership training
-            fails when the system is left untouched, and quantified: learning and organizational
-            transfer climate together account for 54% of the variance in whether training changes
-            behaviour.
+            fails when the system is left untouched, and quantified.
           </p>
-          <div className="mt-14 grid gap-6 border-t border-[color:var(--line-dark)] pt-8 text-[13px] uppercase tracking-[0.08em] text-[color:var(--text-muted-dark)] md:grid-cols-3 md:gap-0">
-            <div className="md:pr-8">Beer, Finnström & Schrader — Harvard</div>
-            <div className="md:border-l md:border-[color:var(--line-dark)] md:px-8">
-              Rouiller & Goldstein, 1993
-            </div>
-            <div className="md:border-l md:border-[color:var(--line-dark)] md:px-8">
-              Blume et al. — meta-analysis of 89 studies
-            </div>
+
+          <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3">
+            {[
+              {
+                n: "54%",
+                l: "of the variance in whether training changes behaviour",
+                gold: true,
+              },
+              { n: "1,000+", l: "leaders formed to date" },
+              { n: "6+", l: "years of measured impact" },
+            ].map((s) => (
+              <div key={s.n}>
+                <div
+                  className={`font-display text-[52px] leading-none md:text-[60px] ${
+                    s.gold ? "text-[color:var(--gold)]" : "text-white"
+                  }`}
+                >
+                  {s.n}
+                </div>
+                <div className="mt-4 max-w-[280px] text-[14px] leading-[1.6] text-[color:var(--text-dim)]">
+                  {s.l}
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
+
+          <div className="mt-16 flex flex-wrap gap-x-8 gap-y-3 border-t border-[color:var(--line-dark)] pt-6 text-[12px] uppercase tracking-[0.12em] text-[color:var(--text-faint)]">
+            <span>Beer, Finnström & Schrader — Harvard</span>
+            <span className="text-[color:var(--line-dark)]">·</span>
+            <span>Rouiller & Goldstein, 1993</span>
+            <span className="text-[color:var(--line-dark)]">·</span>
+            <span>Blume et al. — 89-study meta-analysis</span>
+          </div>
+        </Container>
       </section>
 
-      {/* 6. Who we work with */}
-      <section className="bg-[color:var(--bone)]">
-        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:px-12 md:py-[120px]">
-          <h2 className="font-display text-[32px] leading-[1.1] md:text-[44px]">
-            Who we work with
+      {/* 7. WHO WE WORK WITH — light relief */}
+      <section className="bg-[color:var(--bone)] py-[72px] text-[color:var(--charcoal)] md:py-[130px]">
+        <Container>
+          <Eyebrow tone="ink">Who we work with</Eyebrow>
+          <h2 className="mt-4 max-w-[900px] font-display text-[34px] leading-[1.0] text-[color:var(--charcoal)] md:text-[50px]">
+            Leadership is the decisive variable
           </h2>
-          <p className="mt-8 max-w-[680px] text-[17px] leading-[1.6] text-[color:var(--charcoal)] md:text-[20px]">
-            We work with organizations that treat leadership as a strategic lever for performance,
-            retention, and value creation rather than a compliance line item.
-          </p>
-          <div className="mt-14 grid gap-0 border-y border-[color:var(--line)] md:grid-cols-4">
-            {["Corporations", "Boards", "Investors", "Institutions"].map((label, i) => (
+
+          <div className="mt-14 grid grid-cols-2 border border-[color:var(--line)] md:grid-cols-4">
+            {["Corporations", "Boards", "Investors", "Institutions"].map((label, i, arr) => (
               <div
                 key={label}
-                className={`py-8 text-center text-[12px] font-semibold uppercase tracking-[0.16em] text-[color:var(--charcoal)] ${
-                  i === 0 ? "" : "md:border-l md:border-[color:var(--line)]"
+                className={`px-6 py-10 text-center font-display text-[20px] font-semibold text-[color:var(--charcoal)] md:text-[22px] ${
+                  i < arr.length - 1 ? "border-[color:var(--line)] md:border-r" : ""
+                } ${i < 2 ? "border-b border-[color:var(--line)] md:border-b-0" : ""} ${
+                  i === 0 ? "border-r border-[color:var(--line)]" : ""
                 }`}
               >
                 {label}
               </div>
             ))}
           </div>
-          <p className="mt-10 max-w-[720px] text-[16px] leading-[1.7] text-[color:var(--text-muted)]">
-            What unites them is a conviction we share: leadership is the decisive variable in
-            whether an organization delivers on what it exists to do.
+
+          <p className="mt-10 max-w-[820px] text-[15px] leading-[1.7] text-[color:var(--text-muted)]">
+            Organizations that treat leadership as a strategic lever for performance, retention, and
+            value creation rather than a compliance line item.
           </p>
-        </div>
+        </Container>
       </section>
 
-      {/* 7. Closing CTA */}
-      <section className="bg-[color:var(--charcoal)] text-white">
-        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:px-12 md:py-[120px]">
-          <h2 className="font-display max-w-[900px] text-[32px] leading-[1.1] md:text-[48px]">
+      {/* 8. CLOSING CTA */}
+      <section className="relative overflow-hidden bg-[color:var(--vla-black)] py-[72px] md:py-[160px]">
+        <div className="pointer-events-none absolute inset-0">
+          <Container className="relative h-full">
+            <div className="relative h-full">
+              {[25, 50, 75].map((p) => (
+                <div
+                  key={p}
+                  className="absolute top-0 h-full w-px bg-[color:var(--line-dark)]"
+                  style={{ left: `${p}%` }}
+                />
+              ))}
+            </div>
+          </Container>
+        </div>
+        <Container className="relative">
+          <h2 className="max-w-[1000px] font-display text-[38px] leading-[1.0] text-white md:text-[72px]">
             Start with a conversation, not a pitch.
           </h2>
-          <p className="mt-8 max-w-[680px] text-[17px] leading-[1.6] text-[color:var(--text-muted-dark)] md:text-[20px]">
-            Every engagement begins with a diagnostic conversation. Tell us the leadership
-            challenge you are facing.
+          <p className="mt-8 max-w-[640px] text-[17px] leading-[1.6] text-[color:var(--text-dim)] md:text-[19px]">
+            Every engagement begins with a diagnostic conversation. Tell us the leadership challenge
+            you are facing.
           </p>
-          <Link
-            to="/contact"
-            className="mt-10 inline-flex items-center justify-center bg-[color:var(--gold)] px-7 py-[14px] text-[15px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-white hover:text-[color:var(--charcoal)]"
-          >
-            Book a discovery call
-          </Link>
-        </div>
+          <div className="mt-10">
+            <PrimaryDark to="/contact">Book a discovery call</PrimaryDark>
+          </div>
+        </Container>
       </section>
     </>
   );
