@@ -64,10 +64,10 @@ function Home() {
     <>
       {/* 1. Hero */}
       <section className="bg-white">
-        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:py-[120px]">
+        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:px-12 md:py-[120px]">
           <div className="grid gap-12 md:grid-cols-12">
             <div className="md:col-span-1 hidden md:flex">
-              <div className="mt-4 h-40 w-px bg-[color:var(--gold)]" aria-hidden />
+              <div className="mt-2 h-24 w-px bg-[color:var(--gold)]" aria-hidden />
             </div>
             <div className="md:col-span-10">
               <Eyebrow>Leadership advisory & formation firm</Eyebrow>
@@ -80,12 +80,12 @@ function Home() {
                 pressure, navigate change, and compete at scale.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-4">
-                <a
-                  href="#contact"
+                <Link
+                  to="/contact"
                   className="inline-flex items-center justify-center bg-[color:var(--gold)] px-7 py-[14px] text-[15px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--charcoal)] hover:text-[color:var(--gold)]"
                 >
                   Book a discovery call
-                </a>
+                </Link>
                 <a
                   href="#offerings"
                   className="inline-flex items-center justify-center border border-[color:var(--charcoal)] px-7 py-[14px] text-[15px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--charcoal)] hover:text-white"
@@ -100,7 +100,7 @@ function Home() {
 
       {/* 2. The formation problem */}
       <section className="bg-[color:var(--charcoal)] text-white">
-        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:py-[120px]">
+        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:px-12 md:py-[120px]">
           <EyebrowDark>Why sequence matters</EyebrowDark>
           <div className="mt-12 max-w-[680px] space-y-8 text-[17px] leading-[1.7] text-[color:var(--text-muted-dark)] md:text-[19px]">
             <p>
@@ -128,7 +128,7 @@ function Home() {
 
       {/* 3. Offerings */}
       <section id="offerings" className="bg-[color:var(--bone)]">
-        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:py-[120px]">
+        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:px-12 md:py-[120px]">
           <Eyebrow>How we engage</Eyebrow>
           <h2 className="font-display mt-6 text-[32px] leading-[1.1] md:text-[44px]">
             Four ways we work
@@ -139,15 +139,15 @@ function Home() {
                 key={o.title}
                 className="group relative border border-[color:var(--line)] bg-white p-8 transition-colors duration-200"
               >
-                <span className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-[color:var(--gold)] transition-transform duration-300 group-hover:scale-x-100" />
+                <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[color:var(--gold)] transition-transform duration-300 group-hover:scale-x-100" />
                 <h3 className="text-[20px] font-semibold leading-snug text-[color:var(--charcoal)] md:text-[23px]">
                   {o.title}
                 </h3>
                 <p className="mt-4 text-[16px] leading-[1.7] text-[color:var(--text-muted)]">
                   {o.body}
                 </p>
-                <a
-                  href="#contact"
+                <Link
+                  to="/contact"
                   className="mt-8 inline-flex items-center gap-2 text-[14px] font-semibold text-[color:var(--charcoal)]"
                 >
                   <span className="relative">
@@ -155,7 +155,7 @@ function Home() {
                     <span className="absolute -bottom-0.5 left-0 right-0 h-px origin-left scale-x-0 bg-[color:var(--gold)] transition-transform duration-200 group-hover:scale-x-100" />
                   </span>
                   <span aria-hidden>→</span>
-                </a>
+                </Link>
               </article>
             ))}
           </div>
@@ -164,7 +164,7 @@ function Home() {
 
       {/* 4. Methodology */}
       <section className="bg-white">
-        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:py-[120px]">
+        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:px-12 md:py-[120px]">
           <Eyebrow>Our methodology</Eyebrow>
           <h2 className="font-display mt-6 max-w-[900px] text-[32px] leading-[1.1] md:text-[44px]">
             Structure shapes behaviour. Behaviour follows identity.
@@ -177,7 +177,18 @@ function Home() {
                   i === 0 ? "" : "md:border-l md:pl-6 md:pt-6"
                 }`}
               >
-                <div className="mb-3 h-px w-6 bg-[color:var(--gold)]" aria-hidden />
+                <svg
+                  className="mb-4 h-5 w-5 text-[color:var(--gold)]"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="square"
+                  strokeLinejoin="miter"
+                  aria-hidden
+                >
+                  <path d="M3 10.5 L8 15.5 L17 5" />
+                </svg>
                 <h3 className="text-[16px] font-semibold text-[color:var(--charcoal)]">
                   {m.label}
                 </h3>
@@ -192,9 +203,9 @@ function Home() {
 
       {/* 5. Evidence strip */}
       <section className="bg-[color:var(--charcoal)] text-white">
-        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:py-[120px]">
+        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:px-12 md:py-[120px]">
           <EyebrowDark>Evidence-led</EyebrowDark>
-          <p className="font-display mt-8 max-w-[900px] text-[24px] leading-[1.3] text-white md:text-[32px]">
+          <p className="font-display mt-8 max-w-[900px] text-[26px] leading-[1.3] text-white md:text-[32px]">
             Our core argument is not opinion. It is supported by research on why leadership training
             fails when the system is left untouched, and quantified: learning and organizational
             transfer climate together account for 54% of the variance in whether training changes
@@ -214,7 +225,7 @@ function Home() {
 
       {/* 6. Who we work with */}
       <section className="bg-[color:var(--bone)]">
-        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:py-[120px]">
+        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:px-12 md:py-[120px]">
           <h2 className="font-display text-[32px] leading-[1.1] md:text-[44px]">
             Who we work with
           </h2>
@@ -243,20 +254,20 @@ function Home() {
 
       {/* 7. Closing CTA */}
       <section className="bg-[color:var(--charcoal)] text-white">
-        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:py-[120px]">
-          <h2 className="font-display max-w-[900px] text-[32px] leading-[1.1] md:text-[52px]">
+        <div className="mx-auto max-w-[1200px] px-6 py-[72px] md:px-12 md:py-[120px]">
+          <h2 className="font-display max-w-[900px] text-[32px] leading-[1.1] md:text-[48px]">
             Start with a conversation, not a pitch.
           </h2>
           <p className="mt-8 max-w-[680px] text-[17px] leading-[1.6] text-[color:var(--text-muted-dark)] md:text-[20px]">
             Every engagement begins with a diagnostic conversation. Tell us the leadership
             challenge you are facing.
           </p>
-          <a
-            href="mailto:info@thevisionnaires.org"
+          <Link
+            to="/contact"
             className="mt-10 inline-flex items-center justify-center bg-[color:var(--gold)] px-7 py-[14px] text-[15px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-white hover:text-[color:var(--charcoal)]"
           >
             Book a discovery call
-          </a>
+          </Link>
         </div>
       </section>
     </>
