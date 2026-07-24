@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useRef, useState } from "react";
 import statementBg from "@/assets/statement-bg.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
