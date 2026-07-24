@@ -142,7 +142,9 @@ const TEAM: Person[] = [
 function PrincipalCard({ person }: { person: Person }) {
   return (
     <article className="group relative border-t border-transparent pt-6 transition-colors duration-200 hover:border-[color:var(--gold)]">
-      <Headshot name={person.name} />
+      <div className="max-w-[240px]">
+        <Headshot name={person.name} />
+      </div>
       <h3 className="mt-6 font-display text-[24px] font-semibold text-white md:text-[28px]">
         {person.name}
       </h3>
@@ -158,12 +160,12 @@ function TeamCard({ person }: { person: Person }) {
   return (
     <article className="group relative border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] transition-colors duration-200 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-transparent before:transition-colors before:duration-200 hover:before:bg-[color:var(--gold)]">
       <Headshot name={person.name} />
-      <div className="p-6">
-        <h3 className="font-display text-[20px] font-semibold text-white md:text-[22px]">
+      <div className="p-5">
+        <h3 className="font-display text-[17px] font-semibold text-white md:text-[18px]">
           {person.name}
         </h3>
         <div className="mt-2 eyebrow text-[color:var(--gold)]">{person.role}</div>
-        <p className="mt-4 text-[14px] leading-[1.7] text-[color:var(--text-dim)] md:text-[15px]">
+        <p className="mt-3 text-[13px] leading-[1.65] text-[color:var(--text-dim)]">
           {person.bio}
         </p>
       </div>
@@ -207,7 +209,7 @@ function Team() {
       <section className="bg-[color:var(--charcoal-deep)] py-[72px] md:py-[130px]">
         <Container>
           <Eyebrow>Delivery, development, and evidence</Eyebrow>
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10">
+          <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-6">
             {TEAM.map((p) => (
               <TeamCard key={p.name} person={p} />
             ))}
