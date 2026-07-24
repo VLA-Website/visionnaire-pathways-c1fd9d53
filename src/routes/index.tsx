@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import statementBg from "@/assets/statement-bg.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -110,7 +111,7 @@ function Home() {
   return (
     <>
       {/* 1. HERO */}
-      <section className="relative min-h-screen overflow-hidden bg-[color:var(--vla-black)]">
+      <section className="relative h-[calc(100vh-64px)] min-h-[600px] overflow-hidden bg-[color:var(--vla-black)]">
         {/* vertical grid lines */}
         <div className="pointer-events-none absolute inset-0">
           <Container className="relative h-full">
@@ -135,14 +136,14 @@ function Home() {
           <span className="eyebrow text-[color:var(--text-faint)]">Scroll down</span>
         </div>
 
-        <Container className="relative flex min-h-screen flex-col justify-between pt-28 pb-16">
+        <Container className="relative flex h-full flex-col justify-between pt-10 pb-8 md:pt-16 md:pb-12">
           {/* Top row: split H1 upper-left + stat callout upper-right */}
           <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-12">
-            <h1 className="col-span-12 font-display text-[46px] leading-[0.92] tracking-tight text-white md:col-span-7 md:text-[100px]">
+            <h1 className="col-span-12 font-display text-[42px] leading-[0.92] tracking-tight text-white md:col-span-7 md:text-[76px]">
               Design the system<span className="text-[color:var(--gold)]">.</span>
             </h1>
             <div className="col-span-12 md:col-span-4 md:col-start-9 md:text-right">
-              <div className="font-display text-[44px] leading-none text-white md:text-[60px]">1,000+</div>
+              <div className="font-display text-[36px] leading-none text-white md:text-[48px]">1,000+</div>
               <div className="mt-2 text-[14px] text-white">Leaders formed</div>
               <div className="mt-1 text-[12px] text-[color:var(--text-faint)]">
                 Across corporations, boards, and institutions.
@@ -151,23 +152,23 @@ function Home() {
           </div>
 
           {/* Middle: hero object with overlapping lower-right headline */}
-          <div className="relative my-8 flex flex-1 items-center justify-center">
-            <div className="relative h-[320px] w-[320px] md:h-[520px] md:w-[520px]">
+          <div className="relative my-4 flex flex-1 items-center justify-center">
+            <div className="relative h-[220px] w-[220px] md:h-[340px] md:w-[340px]">
               <HeroObject />
             </div>
-            <h2 className="pointer-events-none absolute inset-x-0 bottom-0 z-10 text-right font-display text-[42px] leading-[0.92] text-white md:text-[100px]">
+            <h2 className="pointer-events-none absolute inset-x-0 bottom-0 z-10 text-right font-display text-[38px] leading-[0.92] text-white md:text-[76px]">
               Form the leader.
             </h2>
           </div>
 
           {/* Bottom-left: lead + buttons */}
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
             <div className="col-span-12 md:col-span-6">
-              <p className="max-w-[520px] text-[17px] leading-[1.7] text-[color:var(--text-dim)] md:text-[19px] md:leading-[1.6]">
+              <p className="max-w-[520px] text-[15px] leading-[1.6] text-[color:var(--text-dim)] md:text-[16px]">
                 We build the leadership a system can hold: designing the system before the training,
                 then forming the leaders within it, so change actually lasts.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <PrimaryDark to="/contact">Book a discovery call</PrimaryDark>
                 <SecondaryDark to="/offerings">Our offerings</SecondaryDark>
               </div>
@@ -177,8 +178,25 @@ function Home() {
       </section>
 
       {/* 2. STATEMENT BAND */}
-      <section className="bg-[color:var(--charcoal-deep)] py-[72px] md:py-[130px]">
-        <Container>
+      <section className="relative overflow-hidden bg-[color:var(--charcoal-deep)] py-[72px] md:py-[130px]">
+        {/* Background image */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-cover bg-center grayscale opacity-40"
+          style={{ backgroundImage: `url(${statementBg.url})` }}
+        />
+        {/* Left-side blur + darken for text contrast */}
+        <div
+          aria-hidden
+          className="absolute inset-y-0 left-0 w-full md:w-[70%]"
+          style={{
+            backdropFilter: "blur(14px)",
+            WebkitBackdropFilter: "blur(14px)",
+            background:
+              "linear-gradient(to right, rgba(20,21,21,0.92) 0%, rgba(20,21,21,0.75) 55%, rgba(20,21,21,0) 100%)",
+          }}
+        />
+        <Container className="relative">
           <Eyebrow>Why sequence matters</Eyebrow>
           <blockquote className="mt-8 max-w-[900px] font-display text-[32px] font-semibold leading-[1.1] text-white md:text-[50px]">
             The individual has changed; the system has not. The system usually wins
