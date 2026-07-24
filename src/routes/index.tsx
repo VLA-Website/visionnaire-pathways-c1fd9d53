@@ -464,16 +464,22 @@ function Home() {
           </h2>
 
           <div className="mt-14 grid grid-cols-2 border border-[color:var(--line)] md:grid-cols-4">
-            {["Corporations", "Boards", "Investors", "Institutions"].map((label, i, arr) => (
+            {[
+              { label: "Corporations", Icon: Building2 },
+              { label: "Boards", Icon: Users },
+              { label: "Investors", Icon: TrendingUp },
+              { label: "Institutions", Icon: Landmark },
+            ].map(({ label, Icon }, i, arr) => (
               <div
                 key={label}
-                className={`px-6 py-10 text-center font-display text-[20px] font-semibold text-[color:var(--charcoal)] md:text-[22px] ${
+                className={`flex items-center justify-center gap-3 px-6 py-10 font-display text-[20px] font-semibold text-[color:var(--charcoal)] md:text-[22px] ${
                   i < arr.length - 1 ? "border-[color:var(--line)] md:border-r" : ""
                 } ${i < 2 ? "border-b border-[color:var(--line)] md:border-b-0" : ""} ${
                   i === 0 ? "border-r border-[color:var(--line)]" : ""
                 }`}
               >
-                {label}
+                <Icon className="h-6 w-6 text-[color:var(--charcoal)]" strokeWidth={1.5} aria-hidden />
+                <span>{label}</span>
               </div>
             ))}
           </div>
