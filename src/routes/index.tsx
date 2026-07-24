@@ -227,7 +227,7 @@ function Home() {
         {/* Left-side blur + darken for text contrast */}
         <div
           aria-hidden
-          className="absolute inset-y-0 left-0 w-full md:w-[70%] backdrop-blur-xl"
+          className="absolute inset-y-0 left-0 w-full md:w-[70%] backdrop-blur-md"
           style={{
             background:
               "linear-gradient(to right, rgba(20,21,21,0.92) 0%, rgba(20,21,21,0.75) 55%, rgba(20,21,21,0) 100%)",

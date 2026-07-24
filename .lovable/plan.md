@@ -1,17 +1,15 @@
-## Goal
+Reduce the blur intensity on the left-side overlay in the "Why sequence matters" section on the homepage.
 
-Store the newest uploaded spec (`VLA_Website_Foundation_Spec-3.md`, the v2 dark-theme redesign) as the canonical spec inside the project, so future prompts can draw from it. No code/UI changes in this pass — redesign work happens in a later prompt as you requested.
+Current setting
+- File: `src/routes/index.tsx`, statement-band overlay (around line 230)
+- Current class: `backdrop-blur-xl`
+- Current gradient: `linear-gradient(to right, rgba(20,21,21,0.92) 0%, rgba(20,21,21,0.75) 55%, rgba(20,21,21,0) 100%)`
 
-## Changes
+Proposed change
+- Replace `backdrop-blur-xl` with `backdrop-blur-md`.
+- Keep the same gradient and width so text contrast stays consistent.
 
-1. Create `docs/VLA_Website_Foundation_Spec.md` containing the full contents of the uploaded `VLA_Website_Foundation_Spec-3.md` (186 lines, dark-theme v2 spec).
-2. Do not touch any component, route, or style files.
-3. Do not keep the older v1 spec — the v3 file fully supersedes it.
-
-## Out of scope (deferred to your next prompt)
-
-- Implementing the dark-theme redesign
-- Adding logo/team-photo placeholders
-- Creating the SVG hero-object placeholder
-
-Once the spec file is in place, send the follow-up prompt and I'll implement against it.
+Replicable setting
+- Use `backdrop-blur-md` for the same subtle blur on other sections.
+- For even less blur, use `backdrop-blur-sm`; for more, use `backdrop-blur-lg` / `backdrop-blur-xl`.
+- Pair it with the same gradient pattern when overlaying a busy background image behind text.
