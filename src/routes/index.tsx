@@ -167,11 +167,6 @@ function Home() {
           </Container>
         </div>
 
-        {/* rotated edge labels */}
-        <div className="pointer-events-none absolute left-4 top-1/2 hidden -translate-y-1/2 rotate-180 md:block [writing-mode:vertical-rl]">
-          <span className="eyebrow text-[color:var(--text-faint)]">LinkedIn +</span>
-          <span className="eyebrow ml-6 text-[color:var(--text-faint)]">Instagram +</span>
-        </div>
         <div className="pointer-events-none absolute bottom-6 right-6 hidden md:block">
           <span className="eyebrow text-[color:var(--text-faint)]">Scroll down</span>
         </div>
@@ -288,21 +283,21 @@ function Home() {
 
           <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-6 md:grid-rows-[auto_auto]">
             {/* Large tall tile */}
-            <article className="border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 md:col-span-3 md:row-span-2">
+            <article className="group border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 transition-colors duration-200 hover:bg-[color:var(--gold)] hover:text-[color:var(--charcoal)] md:col-span-3 md:row-span-2">
               <div className="mb-6 aspect-[4/3] w-full border border-[color:var(--line-dark)] bg-[color:var(--charcoal-deep)] p-2 text-[11px] uppercase tracking-[0.15em] text-[color:var(--text-faint)]">
                 image placeholder
               </div>
-              <h3 className="font-display text-[22px] font-semibold text-white">
+              <h3 className="font-display text-[22px] font-semibold text-white group-hover:text-[color:var(--charcoal)]">
                 Transition Leadership Advisory
               </h3>
-              <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)]">
+              <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)] group-hover:text-[color:var(--charcoal)]">
                 Steadying the leadership team through acquisitions, mergers, and post-deal
                 integration, when the instability window opens.
               </p>
               <Link
                 to="/offerings"
                 hash="transition-leadership-advisory"
-                className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] hover:underline"
+                className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
               >
                 Learn more →
               </Link>
@@ -326,35 +321,35 @@ function Home() {
             </article>
 
             {/* Small tile */}
-            <article className="border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 md:col-span-3">
-              <h3 className="font-display text-[22px] font-semibold text-white">
+            <article className="group border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 transition-colors duration-200 hover:bg-[color:var(--gold)] hover:text-[color:var(--charcoal)] md:col-span-3">
+              <h3 className="font-display text-[22px] font-semibold text-white group-hover:text-[color:var(--charcoal)]">
                 Strategic Leadership & Culture Transformation
               </h3>
-              <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)]">
+              <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)] group-hover:text-[color:var(--charcoal)]">
                 Organization-wide change, run as one governed, measured mandate.
               </p>
               <Link
                 to="/offerings"
                 hash="strategic-leadership-culture-transformation"
-                className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] hover:underline"
+                className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
               >
                 Learn more →
               </Link>
             </article>
 
             {/* Wide bottom tile spanning full width */}
-            <article className="border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 md:col-span-6">
-              <h3 className="font-display text-[22px] font-semibold text-white">
+            <article className="group border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 transition-colors duration-200 hover:bg-[color:var(--gold)] hover:text-[color:var(--charcoal)] md:col-span-6">
+              <h3 className="font-display text-[22px] font-semibold text-white group-hover:text-[color:var(--charcoal)]">
                 Embedded Leadership Advisory Retainer
               </h3>
-              <p className="mt-4 max-w-[820px] text-[15px] leading-[1.7] text-[color:var(--text-dim)]">
+              <p className="mt-4 max-w-[820px] text-[15px] leading-[1.7] text-[color:var(--text-dim)] group-hover:text-[color:var(--charcoal)]">
                 A standing strategic partner to a CEO, CHRO, or board — counsel close enough to be
                 useful the moment a decision surfaces.
               </p>
               <Link
                 to="/offerings"
                 hash="embedded-leadership-advisory-retainer"
-                className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] hover:underline"
+                className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
               >
                 Learn more →
               </Link>
