@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
+import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
+import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -255,42 +257,37 @@ function About() {
         </Container>
       </section>
 
-      {/* 5. WHO WE WORK WITH — light relief */}
-      <section className="bg-[color:var(--bone)] py-[72px] text-[color:var(--charcoal)] md:py-[130px]">
+      {/* 5. WHO WE WORK WITH — gold signature */}
+      <GoldSection>
         <Container>
-          <Eyebrow tone="ink">Who we work with</Eyebrow>
-          <h2 className="mt-4 max-w-[900px] font-display text-[34px] leading-[1.0] text-[color:var(--charcoal)] md:text-[50px]">
+          <GoldEyebrow>Who we work with</GoldEyebrow>
+          <h2 className="mt-4 max-w-[900px] font-display text-[34px] leading-[1.0] md:text-[50px]" style={{ color: "#0E0E0E" }}>
             Leadership is the decisive variable
-            <span className="text-[color:var(--gold-chrome)]">.</span>
           </h2>
-          <p className="mt-8 max-w-[640px] text-[16px] leading-[1.7] text-[color:var(--text-muted)] md:text-[17px]">
+          <p className="mt-8 max-w-[640px] text-[16px] leading-[1.7] md:text-[17px]" style={{ color: "#0E0E0E" }}>
             We work with organizations that treat leadership as a strategic lever for performance,
             retention, and value creation rather than a compliance line item: corporations,
             private-equity investors, boards, and institutions carrying a mandate to deliver for
             others.
           </p>
 
-          <div className="mt-14 grid grid-cols-2 border border-[color:var(--line)] md:grid-cols-4">
-            {["Corporations", "Boards", "Investors", "Institutions"].map((label, i, arr) => (
-              <div
-                key={label}
-                className={`px-6 py-10 text-center font-display text-[20px] font-semibold text-[color:var(--charcoal)] md:text-[22px] ${
-                  i < arr.length - 1 ? "border-[color:var(--line)] md:border-r" : ""
-                } ${i < 2 ? "border-b border-[color:var(--line)] md:border-b-0" : ""} ${
-                  i === 0 ? "border-r border-[color:var(--line)]" : ""
-                }`}
-              >
-                {label}
-              </div>
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
+            {[
+              { label: "Corporations", Icon: Building2 },
+              { label: "Boards", Icon: Users },
+              { label: "Investors", Icon: TrendingUp },
+              { label: "Institutions", Icon: Landmark },
+            ].map(({ label, Icon }) => (
+              <IconTile key={label} label={label} icon={Icon} />
             ))}
           </div>
 
-          <p className="mt-10 max-w-[820px] text-[15px] leading-[1.7] text-[color:var(--text-muted)]">
+          <p className="mt-12 max-w-[820px] text-[15px] leading-[1.7] md:text-[16px]" style={{ color: "#0E0E0E" }}>
             What unites them is a conviction we share: leadership is the decisive variable in
             whether an organization delivers on what it exists to do.
           </p>
         </Container>
-      </section>
+      </GoldSection>
 
       {/* 6. CLOSING CTA */}
       <section className="relative overflow-hidden bg-[color:var(--vla-black)] py-[96px] md:py-[160px]">
