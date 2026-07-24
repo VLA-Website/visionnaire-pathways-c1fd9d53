@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
 import statementBg from "@/assets/statement-bg.jpg.asset.json";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
+import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -451,40 +452,30 @@ function Home() {
       </section>
 
       {/* 7. WHO WE WORK WITH — light relief */}
-      <section className="bg-[color:var(--bone)] py-[72px] text-[color:var(--charcoal)] md:py-[130px]">
+      {/* 7. WHO WE WORK WITH — gold signature */}
+      <GoldSection>
         <Container>
-          <Eyebrow tone="ink">Who we work with</Eyebrow>
-          <h2 className="mt-4 max-w-[900px] font-display text-[34px] leading-[1.0] text-[color:var(--charcoal)] md:text-[50px]">
+          <GoldEyebrow>Who we work with</GoldEyebrow>
+          <h2 className="mt-4 max-w-[900px] font-display text-[34px] leading-[1.0] md:text-[50px]" style={{ color: "#0E0E0E" }}>
             Leadership is the decisive variable
           </h2>
+          <p className="mt-8 max-w-[820px] text-[15px] leading-[1.7] md:text-[16px]" style={{ color: "#0E0E0E" }}>
+            Organizations that treat leadership as a strategic lever for performance, retention, and
+            value creation rather than a compliance line item.
+          </p>
 
-          <div className="mt-14 grid grid-cols-2 border border-[color:var(--line)] md:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
             {[
               { label: "Corporations", Icon: Building2 },
               { label: "Boards", Icon: Users },
               { label: "Investors", Icon: TrendingUp },
               { label: "Institutions", Icon: Landmark },
-            ].map(({ label, Icon }, i, arr) => (
-              <div
-                key={label}
-                className={`flex items-center justify-center gap-3 px-6 py-10 font-display text-[20px] font-semibold text-[color:var(--charcoal)] md:text-[22px] ${
-                  i < arr.length - 1 ? "border-[color:var(--line)] md:border-r" : ""
-                } ${i < 2 ? "border-b border-[color:var(--line)] md:border-b-0" : ""} ${
-                  i === 0 ? "border-r border-[color:var(--line)]" : ""
-                }`}
-              >
-                <Icon className="h-6 w-6 text-[color:var(--charcoal)]" strokeWidth={1.5} aria-hidden />
-                <span>{label}</span>
-              </div>
+            ].map(({ label, Icon }) => (
+              <IconTile key={label} label={label} icon={Icon} />
             ))}
           </div>
-
-          <p className="mt-10 max-w-[820px] text-[15px] leading-[1.7] text-[color:var(--text-muted)]">
-            Organizations that treat leadership as a strategic lever for performance, retention, and
-            value creation rather than a compliance line item.
-          </p>
         </Container>
-      </section>
+      </GoldSection>
 
       {/* 8. CLOSING CTA */}
       <section className="relative overflow-hidden bg-[color:var(--vla-black)] py-[72px] md:py-[160px]">
