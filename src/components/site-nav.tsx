@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import logoHorizontal from "../assets/vla-logo-horizontal-white.png.asset.json";
+import submarkWhite from "../assets/vla-submark-white.png.asset.json";
 
 const links = [
   { to: "/", label: "Home" },
@@ -25,10 +27,8 @@ export function SiteNav() {
       className="sticky top-0 z-50 w-full border-b border-[color:var(--line-dark)] bg-[color:var(--vla-black)]/95 py-4 backdrop-blur"
     >
       <div className="mx-auto flex max-w-[1240px] items-center justify-between px-6 md:px-12">
-        {/* PLACEHOLDER: replace with vla_logo_white.svg once uploaded */}
-        <Link to="/" className="flex items-center gap-1" aria-label="Visionnaire Leadership Academy — home">
-          <span className="font-display text-[18px] leading-none text-white">Visionnaire</span>
-          <span className="h-[6px] w-[6px] bg-[color:var(--gold)]" aria-hidden />
+        <Link to="/" className="flex items-center" aria-label="Visionnaire Leadership Academy — home">
+          <img src={logoHorizontal.url} alt="Visionnaire Leadership Academy" className="h-8 w-auto md:h-9" />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
@@ -73,7 +73,7 @@ export function SiteNav() {
       {open && (
         <div className="fixed inset-0 z-50 flex flex-col bg-[color:var(--vla-black)] px-6 py-6 text-white lg:hidden">
           <div className="flex items-center justify-between">
-            <span className="font-display text-[18px]">Visionnaire<span className="text-[color:var(--gold)]">.</span></span>
+            <img src={submarkWhite.url} alt="Visionnaire Leadership Academy" className="h-10 w-auto" />
             <button
               type="button"
               className="p-2"
