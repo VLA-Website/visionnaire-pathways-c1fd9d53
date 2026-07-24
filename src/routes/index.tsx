@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import statementBg from "@/assets/statement-bg.jpg.asset.json";
+import heroBg from "@/assets/hero-bg.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -135,6 +136,12 @@ function Home() {
         onMouseLeave={() => setCursor((c) => ({ ...c, active: false }))}
         className="relative h-[calc(100vh-64px)] min-h-[600px] overflow-hidden bg-[color:var(--vla-black)]"
       >
+        {/* Background image — very low opacity, grayscale */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-cover bg-center grayscale opacity-10"
+          style={{ backgroundImage: `url(${heroBg.url})` }}
+        />
         {/* Mouse-follow soft gradient */}
         <div
           aria-hidden
@@ -227,7 +234,7 @@ function Home() {
         {/* Left-side blur + darken for text contrast */}
         <div
           aria-hidden
-          className="absolute inset-y-0 left-0 w-full md:w-[70%] backdrop-blur-md"
+          className="absolute inset-y-0 left-0 w-full md:w-[70%]"
           style={{
             background:
               "linear-gradient(to right, rgba(20,21,21,0.92) 0%, rgba(20,21,21,0.75) 55%, rgba(20,21,21,0) 100%)",
