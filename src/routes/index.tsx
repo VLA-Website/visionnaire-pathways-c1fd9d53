@@ -215,19 +215,20 @@ function Home() {
 
       {/* 2. STATEMENT BAND */}
       <section className="relative overflow-hidden bg-[color:var(--charcoal-deep)] py-[72px] md:py-[130px]">
-        {/* Background image */}
+        {/* Background image — fit to section width */}
         <div
           aria-hidden
-          className="absolute inset-0 bg-cover bg-center grayscale opacity-40"
-          style={{ backgroundImage: `url(${statementBg.url})` }}
+          className="absolute inset-0 bg-no-repeat bg-center grayscale opacity-45"
+          style={{
+            backgroundImage: `url(${statementBg.url})`,
+            backgroundSize: "100% auto",
+          }}
         />
         {/* Left-side blur + darken for text contrast */}
         <div
           aria-hidden
-          className="absolute inset-y-0 left-0 w-full md:w-[70%]"
+          className="absolute inset-y-0 left-0 w-full md:w-[70%] backdrop-blur-xl"
           style={{
-            backdropFilter: "blur(14px)",
-            WebkitBackdropFilter: "blur(14px)",
             background:
               "linear-gradient(to right, rgba(20,21,21,0.92) 0%, rgba(20,21,21,0.75) 55%, rgba(20,21,21,0) 100%)",
           }}
