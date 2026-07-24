@@ -109,10 +109,41 @@ function HeroObject() {
 /* ---------------------------------- Page -------------------------------- */
 
 function Home() {
+  const heroRef = useRef<HTMLElement | null>(null);
+  const [cursor, setCursor] = useState<{ x: number; y: number; active: boolean }>({
+    x: 50,
+    y: 50,
+    active: false,
+  });
+
+  const handleHeroMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = heroRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setCursor({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+      active: true,
+    });
+  };
+
   return (
     <>
       {/* 1. HERO */}
-      <section className="relative h-[calc(100vh-64px)] min-h-[600px] overflow-hidden bg-[color:var(--vla-black)]">
+      <section
+        ref={heroRef}
+        onMouseMove={handleHeroMove}
+        onMouseLeave={() => setCursor((c) => ({ ...c, active: false }))}
+        className="relative h-[calc(100vh-64px)] min-h-[600px] overflow-hidden bg-[color:var(--vla-black)]"
+      >
+        {/* Mouse-follow soft gradient */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            opacity: cursor.active ? 1 : 0,
+            background: `radial-gradient(circle 380px at ${cursor.x}% ${cursor.y}%, rgba(201,162,39,0.22), rgba(201,162,39,0.08) 40%, transparent 70%)`,
+          }}
+        />
         {/* vertical grid lines */}
         <div className="pointer-events-none absolute inset-0">
           <Container className="relative h-full">
@@ -137,6 +168,13 @@ function Home() {
           <span className="eyebrow text-[color:var(--text-faint)]">Scroll down</span>
         </div>
 
+        {/* Centered hero object — absolute so it sits at the true section center */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="relative h-[220px] w-[220px] md:h-[360px] md:w-[360px]">
+            <HeroObject />
+          </div>
+        </div>
+
         <Container className="relative flex h-full flex-col justify-between pt-10 pb-8 md:pt-16 md:pb-12">
           {/* Top row: split H1 upper-left + stat callout upper-right */}
           <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-12">
@@ -152,12 +190,9 @@ function Home() {
             </div>
           </div>
 
-          {/* Middle: hero object with overlapping lower-right headline */}
-          <div className="relative my-4 flex flex-1 items-center justify-center">
-            <div className="relative h-[220px] w-[220px] md:h-[340px] md:w-[340px]">
-              <HeroObject />
-            </div>
-            <h2 className="pointer-events-none absolute inset-x-0 bottom-0 z-10 text-right font-display text-[38px] leading-[0.92] text-white md:text-[76px]">
+          {/* Middle spacer — hero object is absolutely centered in the section */}
+          <div className="relative my-4 flex flex-1 items-end justify-end">
+            <h2 className="pointer-events-none font-display text-[38px] leading-[0.92] text-white md:text-[76px]">
               Form the leader.
             </h2>
           </div>
