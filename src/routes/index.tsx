@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
+import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
 import statementBg from "@/assets/statement-bg.jpg.asset.json";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
 
@@ -300,23 +301,25 @@ function Home() {
               </p>
               <Link
                 to="/offerings"
+                hash="transition-leadership-advisory"
                 className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] hover:underline"
               >
                 Learn more →
               </Link>
             </article>
 
-            {/* Gold accent tile */}
-            <article className="bg-[color:var(--gold)] p-8 text-[color:var(--charcoal)] md:col-span-3">
+            {/* Gold accent tile — gold on hover only */}
+            <article className="group border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 text-white transition-colors duration-200 hover:bg-[color:var(--gold)] hover:text-[color:var(--charcoal)] md:col-span-3">
               <h3 className="font-display text-[22px] font-semibold">
                 Leadership Capability Development
               </h3>
-              <p className="mt-4 text-[15px] leading-[1.7]">
+              <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)] group-hover:text-[color:var(--charcoal)]">
                 Anchored by the Visionnaire Leadership Immersion.
               </p>
               <Link
                 to="/offerings"
-                className="mt-8 inline-flex items-center gap-2 text-[13px] font-medium text-[color:var(--charcoal)] hover:underline"
+                hash="leadership-capability-development"
+                className="mt-8 inline-flex items-center gap-2 text-[13px] font-medium text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
               >
                 Learn more →
               </Link>
@@ -330,6 +333,13 @@ function Home() {
               <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)]">
                 Organization-wide change, run as one governed, measured mandate.
               </p>
+              <Link
+                to="/offerings"
+                hash="strategic-leadership-culture-transformation"
+                className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] hover:underline"
+              >
+                Learn more →
+              </Link>
             </article>
 
             {/* Wide bottom tile spanning full width */}
@@ -343,6 +353,7 @@ function Home() {
               </p>
               <Link
                 to="/offerings"
+                hash="embedded-leadership-advisory-retainer"
                 className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] hover:underline"
               >
                 Learn more →
