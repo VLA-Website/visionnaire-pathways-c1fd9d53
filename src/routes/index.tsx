@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
+import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
 import statementBg from "@/assets/statement-bg.jpg.asset.json";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
 
@@ -300,23 +301,25 @@ function Home() {
               </p>
               <Link
                 to="/offerings"
+                hash="transition-leadership-advisory"
                 className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] hover:underline"
               >
                 Learn more →
               </Link>
             </article>
 
-            {/* Gold accent tile */}
-            <article className="bg-[color:var(--gold)] p-8 text-[color:var(--charcoal)] md:col-span-3">
+            {/* Gold accent tile — gold on hover only */}
+            <article className="group border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 text-white transition-colors duration-200 hover:bg-[color:var(--gold)] hover:text-[color:var(--charcoal)] md:col-span-3">
               <h3 className="font-display text-[22px] font-semibold">
                 Leadership Capability Development
               </h3>
-              <p className="mt-4 text-[15px] leading-[1.7]">
+              <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)] group-hover:text-[color:var(--charcoal)]">
                 Anchored by the Visionnaire Leadership Immersion.
               </p>
               <Link
                 to="/offerings"
-                className="mt-8 inline-flex items-center gap-2 text-[13px] font-medium text-[color:var(--charcoal)] hover:underline"
+                hash="leadership-capability-development"
+                className="mt-8 inline-flex items-center gap-2 text-[13px] font-medium text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
               >
                 Learn more →
               </Link>
@@ -330,6 +333,13 @@ function Home() {
               <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)]">
                 Organization-wide change, run as one governed, measured mandate.
               </p>
+              <Link
+                to="/offerings"
+                hash="strategic-leadership-culture-transformation"
+                className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] hover:underline"
+              >
+                Learn more →
+              </Link>
             </article>
 
             {/* Wide bottom tile spanning full width */}
@@ -343,6 +353,7 @@ function Home() {
               </p>
               <Link
                 to="/offerings"
+                hash="embedded-leadership-advisory-retainer"
                 className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] hover:underline"
               >
                 Learn more →
@@ -453,16 +464,22 @@ function Home() {
           </h2>
 
           <div className="mt-14 grid grid-cols-2 border border-[color:var(--line)] md:grid-cols-4">
-            {["Corporations", "Boards", "Investors", "Institutions"].map((label, i, arr) => (
+            {[
+              { label: "Corporations", Icon: Building2 },
+              { label: "Boards", Icon: Users },
+              { label: "Investors", Icon: TrendingUp },
+              { label: "Institutions", Icon: Landmark },
+            ].map(({ label, Icon }, i, arr) => (
               <div
                 key={label}
-                className={`px-6 py-10 text-center font-display text-[20px] font-semibold text-[color:var(--charcoal)] md:text-[22px] ${
+                className={`flex items-center justify-center gap-3 px-6 py-10 font-display text-[20px] font-semibold text-[color:var(--charcoal)] md:text-[22px] ${
                   i < arr.length - 1 ? "border-[color:var(--line)] md:border-r" : ""
                 } ${i < 2 ? "border-b border-[color:var(--line)] md:border-b-0" : ""} ${
                   i === 0 ? "border-r border-[color:var(--line)]" : ""
                 }`}
               >
-                {label}
+                <Icon className="h-6 w-6 text-[color:var(--charcoal)]" strokeWidth={1.5} aria-hidden />
+                <span>{label}</span>
               </div>
             ))}
           </div>
