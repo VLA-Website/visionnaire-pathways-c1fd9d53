@@ -28,10 +28,10 @@ export function SiteNav() {
     >
       <div className="mx-auto flex max-w-[1240px] items-center justify-between px-6 md:px-12">
         <Link to="/" className="flex items-center" aria-label="Visionnaire Leadership Academy — home">
-          <img src={logoHorizontal.url} alt="Visionnaire Leadership Academy" className="h-28 w-auto md:h-32" />
+          <img src={logoHorizontal.url} alt="Visionnaire Leadership Academy" className="h-14 w-auto md:h-16" />
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {links.map((l) => (
             <Link
               key={l.to}
@@ -61,7 +61,7 @@ export function SiteNav() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center p-2 text-white lg:hidden"
+          className="inline-flex items-center justify-center p-2 text-white md:hidden"
           aria-label="Open menu"
           aria-expanded={open}
           onClick={() => setOpen(true)}
@@ -71,7 +71,7 @@ export function SiteNav() {
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-[color:var(--vla-black)] px-6 py-6 text-white lg:hidden">
+        <div className="fixed inset-0 z-50 flex flex-col bg-[color:var(--vla-black)] px-6 py-6 text-white md:hidden">
           <div className="flex items-center justify-between">
             <img src={submarkWhite.url} alt="Visionnaire Leadership Academy" className="h-12 w-auto" />
             <button
