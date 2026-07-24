@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "A leadership advisory and formation firm. We build the leadership a system can hold: forming the structure before the people inside it, so change actually lasts.",
+          "A leadership advisory and formation firm. We design the system before the training, then form the leaders within it, so change actually lasts.",
       },
       { property: "og:title", content: "Visionnaire Leadership Academy" },
       {
@@ -164,8 +164,8 @@ function Home() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
             <div className="col-span-12 md:col-span-6">
               <p className="max-w-[520px] text-[17px] leading-[1.7] text-[color:var(--text-dim)] md:text-[19px] md:leading-[1.6]">
-                We build the leadership a system can hold: forming the structure before the people
-                inside it, so change actually lasts.
+                We build the leadership a system can hold: designing the system before the training,
+                then forming the leaders within it, so change actually lasts.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <PrimaryDark to="/contact">Book a discovery call</PrimaryDark>
@@ -298,7 +298,7 @@ function Home() {
           <div className="mt-14 grid grid-cols-1 gap-0 md:grid-cols-5">
             {[
               {
-                t: "Systems before individuals",
+                t: "Systems before training",
                 d: "We diagnose the leadership architecture before designing any intervention for the people inside it.",
               },
               {
