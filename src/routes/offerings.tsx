@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { GoldSection, GoldEyebrow, NumberedRow } from "@/components/gold-section";
 
 export const Route = createFileRoute("/offerings")({
   head: () => ({
@@ -407,44 +408,33 @@ function Offerings() {
         </Container>
       </section>
 
-      {/* 7. HOW WE ENGAGE — light relief */}
-      <section className="bg-[color:var(--bone)] py-[72px] text-[color:var(--charcoal)] md:py-[130px]">
+      {/* 7. HOW WE ENGAGE — gold signature */}
+      <GoldSection>
         <Container>
-          <Eyebrow tone="ink">How we engage</Eyebrow>
-          <h2 className="mt-4 max-w-[1000px] font-display text-[34px] leading-[1.0] text-[color:var(--charcoal)] md:text-[50px]">
+          <GoldEyebrow>How we engage</GoldEyebrow>
+          <h2 className="mt-4 max-w-[1000px] font-display text-[34px] leading-[1.0] md:text-[50px]" style={{ color: "#0E0E0E" }}>
             Every engagement begins with a conversation, not a pitch
-            <span className="text-[color:var(--gold-chrome)]">.</span>
           </h2>
 
-          <ol className="mt-14 grid grid-cols-1 md:grid-cols-4">
+          <ol className="mt-12 grid grid-cols-1 gap-4">
             {[
-              { n: "01", t: "Discovery" },
-              { n: "02", t: "Proposal & design" },
-              { n: "03", t: "Delivery" },
-              { n: "04", t: "Evaluation & follow-through" },
-            ].map((step, i) => (
-              <li
-                key={step.n}
-                className={`border-t border-[color:var(--line)] py-8 md:border-t-0 md:pr-6 ${
-                  i > 0 ? "md:border-l md:border-[color:var(--line)] md:pl-6" : ""
-                }`}
-              >
-                <div className="font-display text-[40px] leading-none text-[color:var(--gold-chrome)] md:text-[52px]">
-                  {step.n}
-                </div>
-                <h3 className="mt-4 font-display text-[18px] font-semibold text-[color:var(--charcoal)] md:text-[20px]">
-                  {step.t}
-                </h3>
+              { n: "01", t: "Discovery", d: "A structured conversation with stakeholders to understand context, current state, and what has or has not worked before." },
+              { n: "02", t: "Proposal & design", d: "A proposal outlining the recommended intervention: format, duration, expected outcomes, and investment." },
+              { n: "03", t: "Delivery", d: "Facilitated by experienced members of the VLA team, with full preparation and materials included." },
+              { n: "04", t: "Evaluation & follow-through", d: "Participant feedback, stakeholder debrief, and structured follow-up to support application." },
+            ].map((step) => (
+              <li key={step.n}>
+                <NumberedRow n={step.n} title={step.t} description={step.d} />
               </li>
             ))}
           </ol>
 
-          <p className="mt-12 max-w-[820px] text-[15px] leading-[1.7] text-[color:var(--text-muted)]">
+          <p className="mt-12 max-w-[820px] text-[15px] leading-[1.7] md:text-[16px]" style={{ color: "#0E0E0E" }}>
             We are not a catalogue vendor. Every engagement is handled with the attention of an
             advisory firm, not the throughput of a training company.
           </p>
         </Container>
-      </section>
+      </GoldSection>
 
       {/* 8. CLOSING CTA */}
       <section className="relative overflow-hidden bg-[color:var(--vla-black)] py-[96px] md:py-[160px]">
