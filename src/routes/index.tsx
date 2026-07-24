@@ -199,8 +199,11 @@ function Home() {
 
           {/* Middle spacer — hero object is absolutely centered in the section */}
           <div className="relative my-4 flex flex-1 items-end justify-end">
-            <h2 className="pointer-events-none font-display text-[38px] leading-[0.92] text-white md:text-[76px]">
-              Form the leader.
+            <h2 className="pointer-events-none text-right font-display text-[38px] leading-[0.92] text-white md:text-[76px]">
+              Build the
+              <br />
+              leader
+              <span className="text-[color:var(--gold)]">.</span>
             </h2>
           </div>
 

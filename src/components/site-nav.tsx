@@ -28,7 +28,7 @@ export function SiteNav() {
     >
       <div className="mx-auto flex max-w-[1240px] items-center justify-between px-6 md:px-12">
         <Link to="/" className="flex items-center" aria-label="Visionnaire Leadership Academy — home">
-          <img src={logoHorizontal.url} alt="Visionnaire Leadership Academy" className="h-8 w-auto md:h-9" />
+          <img src={logoHorizontal.url} alt="Visionnaire Leadership Academy" className="h-10 w-auto md:h-12" />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
