@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
+import buildingBg from "@/assets/vla-building-dark.png.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -77,19 +78,43 @@ function About() {
   return (
     <>
       {/* 1. HERO */}
-      <section className="relative overflow-hidden bg-[color:var(--vla-black)] py-[96px] md:py-[160px]">
-        <GridLines />
+      <section className="relative flex min-h-[70vh] items-center overflow-hidden bg-[color:var(--vla-black)] py-[96px] md:min-h-[78vh] md:py-[160px]">
+        <img
+          src={buildingBg.url}
+          alt=""
+          aria-hidden
+          loading="eager"
+          width={1920}
+          height={1080}
+          className="absolute inset-0 h-full w-full object-cover object-[80%_center]"
+        />
+        {/* Desktop scrim: strong on the left, transparent on the right */}
+        <div
+          aria-hidden
+          className="absolute inset-0 hidden md:block"
+          style={{
+            background:
+              "linear-gradient(90deg, #0E0E0E 0%, rgba(14,14,14,0.85) 30%, rgba(14,14,14,0.15) 65%, rgba(14,14,14,0) 100%)",
+          }}
+        />
+        {/* Mobile scrim: stronger overall for stacked legibility */}
+        <div
+          aria-hidden
+          className="absolute inset-0 md:hidden"
+          style={{ backgroundColor: "rgba(14,14,14,0.7)" }}
+        />
         <Container className="relative">
-          <Eyebrow>About the firm</Eyebrow>
-          <h1 className="mt-6 max-w-[1080px] font-display text-[44px] leading-[0.95] tracking-tight text-white md:text-[88px]">
-            Design the system. Form the leader
-            <span className="text-[color:var(--gold)]">.</span>
-          </h1>
-          <p className="mt-10 max-w-[640px] text-[17px] leading-[1.7] text-[color:var(--text-dim)] md:text-[19px] md:leading-[1.6]">
-            Visionnaire Leadership Academy is a leadership advisory and formation firm. We work with
-            corporations, boards, investors, and institutions to build the leadership capacity
-            organizations need to perform under pressure, navigate change, and compete at scale.
-          </p>
+          <div className="max-w-[720px]">
+            <Eyebrow>About the firm</Eyebrow>
+            <h1 className="mt-6 font-display text-[44px] leading-[0.95] tracking-tight text-white md:text-[88px]">
+              Designing leadership systems
+              <span className="text-[color:var(--gold)]">.</span>
+            </h1>
+            <p className="mt-10 max-w-[560px] text-[17px] leading-[1.6] text-[color:var(--text-dim)] md:text-[19px]">
+              We build the leadership capacity organizations need to perform under pressure,
+              navigate change, and compete at scale.
+            </p>
+          </div>
         </Container>
       </section>
 
@@ -98,45 +123,66 @@ function About() {
         <Container>
           <Eyebrow>The problem is formation, not training</Eyebrow>
 
-          <div className="mt-12 max-w-[640px] space-y-8 text-[16px] leading-[1.75] text-[color:var(--text-dim)] md:text-[17px]">
-            <p>
-              We exist because most organizations do not have a leadership problem; they have a
-              formation problem. And formation is widely misunderstood as something done to people.
-              Send enough managers on enough programmes, the thinking goes, and the organization
-              will change.
-            </p>
-            <p>
-              It rarely does. Leaders return from training to the same structures that shaped their
-              behaviour in the first place: the same decision rights, the same incentives, the same
-              unspoken rules about who carries risk and who avoids it. The individual has changed;
-              the system has not. The system usually wins.
-            </p>
-            <p>
-              So our work begins with the leadership system itself: how decisions get made, where
-              accountability actually sits, how authority is distributed, and which behaviours the
-              structure quietly rewards. This is the consulting layer of what we do, and it is
-              where formation has the most leverage. Only once that system is understood, and where
-              necessary redesigned, do we turn to the leaders operating within it.
-            </p>
-          </div>
+          <p className="mt-12 max-w-[640px] text-[16px] leading-[1.75] text-[color:var(--text-dim)] md:text-[17px]">
+            Most organizations don&rsquo;t have a leadership problem; they have a formation problem.
+            And formation is misunderstood as something done to people: send enough managers on
+            enough programmes, the thinking goes, and the organization changes. It rarely does.
+          </p>
 
           <blockquote className="mt-16 max-w-[1000px] border-l border-[color:var(--gold)] pl-8 font-display text-[30px] font-semibold leading-[1.1] text-white md:text-[52px]">
             The individual has changed; the system has not. The system usually wins
             <span className="text-[color:var(--gold)]">.</span>
           </blockquote>
 
-          <div className="mt-16 max-w-[640px] space-y-8 text-[16px] leading-[1.75] text-[color:var(--text-dim)] md:text-[17px]">
-            <p>
-              The sequence matters. Forming people inside a system that contradicts the formation
-              is how organizations end up with well-trained leaders and unchanged results.
-            </p>
-            <p>
-              When we do turn to individuals, our work is formation in the fullest sense: the
-              deliberate development of leaders at the level of identity, not merely competence. We
-              do not train people to act like leaders. We work with them until they become leaders:
-              in how they think, how they carry authority, how they influence others, and how they
-              show up when it matters most.
-            </p>
+          <p className="mt-16 max-w-[640px] text-[16px] leading-[1.75] text-[color:var(--text-dim)] md:text-[17px]">
+            So we start with the system: how decisions get made, where accountability sits, and
+            what the structure rewards. Only then do we form the leaders within it. Forming people
+            inside a system that contradicts the formation is how organizations end up with
+            well-trained leaders and unchanged results.
+          </p>
+        </Container>
+      </section>
+
+      {/* 2b. VISION & MISSION */}
+      <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[130px]">
+        <Container>
+          <Eyebrow>Vision &amp; mission</Eyebrow>
+          <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-0">
+            <div className="md:pr-12">
+              <h3 className="font-display text-[28px] font-semibold leading-[1.05] text-white md:text-[36px]">
+                Vision
+              </h3>
+              <p className="mt-6 max-w-[520px] text-[16px] leading-[1.7] text-[color:var(--text-dim)] md:text-[17px]">
+                To build a future where redemptive, transformative, and authentic leadership is the
+                standard, driving organizational and governmental progress.
+              </p>
+            </div>
+            <div className="md:border-l md:border-[color:var(--line-dark)] md:pl-12">
+              <h3 className="font-display text-[28px] font-semibold leading-[1.05] text-white md:text-[36px]">
+                Mission
+              </h3>
+              <p className="mt-6 max-w-[520px] text-[16px] leading-[1.7] text-[color:var(--text-dim)] md:text-[17px]">
+                Equipping organizations and institutions with the leadership capacity needed to
+                drive sustainable performance and compete at scale.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 2c. CLIENT LOGOS STRIP */}
+      <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[100px]">
+        <Container>
+          <Eyebrow tone="faint">Selected engagements</Eyebrow>
+          <div className="mt-10 grid grid-cols-2 items-center gap-10 md:grid-cols-6">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div
+                key={i}
+                className="flex h-12 items-center justify-center text-[12px] uppercase tracking-[0.15em] text-white/45 transition-opacity duration-200 hover:text-white"
+              >
+                client logo
+              </div>
+            ))}
           </div>
         </Container>
       </section>
@@ -148,33 +194,28 @@ function About() {
           <h2 className="mt-4 max-w-[1000px] font-display text-[34px] leading-[1.0] text-white md:text-[50px]">
             Structure shapes behaviour. Behaviour follows identity.
           </h2>
-          <p className="mt-8 max-w-[640px] text-[17px] leading-[1.7] text-[color:var(--text-dim)]">
-            Most leadership interventions focus on the surface: communication skills, time
-            management, presentation technique. These are downstream. Our methodology operates at
-            both levels.
-          </p>
 
           <ul className="mt-14 border-t border-[color:var(--line-dark)]">
             {[
               {
                 t: "Systems before training",
-                d: "We design the leadership architecture (decision rights, accountability, incentives, reporting structure) that training returns into, before developing the people inside it, so formation is not undone by the environment it returns to. The system and the individual are never separate: we design one for the other.",
+                d: "We shape the system before developing the people inside it.",
               },
               {
                 t: "Formation over instruction",
-                d: "We do not lecture people into change. Engagements are experiential and dialogic, requiring participants to engage with their own assumptions, patterns, and leadership edges rather than absorb content.",
+                d: "We don\u2019t lecture change; we work until leaders become leaders.",
               },
               {
                 t: "Named, structured frameworks",
-                d: "Every engagement runs on a clear, documented methodology rather than personality-led facilitation. Structured method is what makes outcomes repeatable and measurable.",
+                d: "Every engagement runs on a documented method, not personality.",
               },
               {
-                t: "Pattern recognition as a leadership skill",
-                d: "Much of our work helps leaders see patterns in their organizations, their teams, and themselves, then act on them with clarity. This is what separates managers who react from leaders who navigate.",
+                t: "Pattern recognition",
+                d: "We build the capacity to see patterns, then act on them.",
               },
               {
                 t: "Rigour and accountability",
-                d: "We bring the analytical and systemic rigour of enterprise problem-solving to leadership development: interventions built to be measured, evaluated, and iterated, not experienced once and forgotten.",
+                d: "Interventions built to be measured, not just experienced.",
               },
             ].map((item, i) => (
               <li
