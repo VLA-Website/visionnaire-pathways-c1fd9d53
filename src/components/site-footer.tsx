@@ -11,7 +11,7 @@ export function SiteFooter() {
           </div>
           <p className="mt-6 max-w-[420px] text-[15px] leading-[1.7] text-[color:var(--text-dim)]">
             A leadership advisory and formation firm that builds leadership capacity by working on
-            the system before the individual.
+            the system before the training.
           </p>
         </div>
 

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Visionnaire Leadership Academy is a leadership advisory and formation firm. We design the leadership system before we form the leaders inside it.",
+          "Visionnaire Leadership Academy is a leadership advisory and formation firm. We design the system before the training, then form the leaders within it.",
       },
       { property: "og:title", content: "About — Visionnaire Leadership Academy" },
       {
@@ -80,7 +80,7 @@ function About() {
         <Container className="relative">
           <Eyebrow>About the firm</Eyebrow>
           <h1 className="mt-6 max-w-[1080px] font-display text-[44px] leading-[0.95] tracking-tight text-white md:text-[88px]">
-            We design the system before we form the leader
+            Design the system. Form the leader
             <span className="text-[color:var(--gold)]">.</span>
           </h1>
           <p className="mt-10 max-w-[640px] text-[17px] leading-[1.7] text-[color:var(--text-dim)] md:text-[19px] md:leading-[1.6]">
