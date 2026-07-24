@@ -1,6 +1,6 @@
 # VLA Website — Foundation & Design System Spec (v2, dark)
 
-*Source of truth for the Visionnaire Leadership Academy website. Paste this into Lovable's Knowledge Base so every page prompt inherits it. This v2 replaces the earlier light-themed spec. Last updated: July 2026.*
+_Source of truth for the Visionnaire Leadership Academy website. Paste this into Lovable's Knowledge Base so every page prompt inherits it. This v2 replaces the earlier light-themed spec. Last updated: July 2026._
 
 ---
 
@@ -16,7 +16,7 @@ This document defines the brand, design system, voice, and structure for the VLA
 
 ## 1. Brand in one line
 
-Visionnaire Leadership Academy is a leadership advisory and formation firm that builds leadership capacity by working on the system before the individual.
+Visionnaire Leadership Academy is a leadership advisory and formation firm that designs the leadership system before forming the leaders within it.
 
 **Audience:** senior B2B buyers — CEOs, CHROs, boards, private-equity operating partners, institutions. They hire judgment, not a course.
 
@@ -26,7 +26,7 @@ Visionnaire Leadership Academy is a leadership advisory and formation firm that 
 
 ## 2. Design principles
 
-1. **Dark-dominant.** Near-black and charcoal are the base of the whole site. White and bone are *relief* — used once or twice for contrast, not as the default.
+1. **Dark-dominant.** Near-black and charcoal are the base of the whole site. White and bone are _relief_ — used once or twice for contrast, not as the default.
 2. **Restraint is the luxury.** Gold `#FFCC00` is a whisper: a dot, a hairline, an active tick, a stat number, a hover state, the object's inner ring. Never a gold tile or gold flood. If a screen looks gold, it is wrong. The premium feel comes from monochrome discipline.
 3. **Type carries the brand.** Bricolage Grotesque set enormous and asymmetric is the hero of every page. Scale contrast (huge headline vs. small label) does the visual work.
 4. **Blueprint structure.** Thin vertical grid lines, hairline borders, and precise alignment give the "engineered" premium feel. Flat and sharp — no drop shadows everywhere, no gradients bleeding across sections, no glossy gold.
@@ -115,9 +115,10 @@ Assets in the Global VLA folder: `vla_logo` / `vla_logo_alt` (+ `_black` / `_whi
 - **Stat callouts:** big Bricolage numbers with a small Geist label; gold optional on the number.
 
 **Buttons (square, Geist 600):**
-- *Primary on dark:* white fill, charcoal text. Hover: gold fill, charcoal text. Include a trailing ↗ on CTAs.
-- *Secondary on dark:* transparent, 1px `--line-dark`/white border, white text.
-- *Primary on light relief:* charcoal fill, white text. Hover: gold fill, charcoal text.
+
+- _Primary on dark:_ white fill, charcoal text. Hover: gold fill, charcoal text. Include a trailing ↗ on CTAs.
+- _Secondary on dark:_ transparent, 1px `--line-dark`/white border, white text.
+- _Primary on light relief:_ charcoal fill, white text. Hover: gold fill, charcoal text.
 - One primary button per view.
 
 **Motion:** calm. 200–300ms ease-out fades/reveals on scroll; subtle underline and border transitions; optional slow drift/rotation on the hero object. No bounce, parallax, or flashy effects.
@@ -136,14 +137,16 @@ Assets in the Global VLA folder: `vla_logo` / `vla_logo_alt` (+ `_black` / `_whi
 ## 8. Voice & copy guardrails (non-negotiable)
 
 **Two load-bearing lines — verbatim, never paraphrased:**
+
 - "The individual has changed; the system has not. The system usually wins."
 - "Forming people inside a system that contradicts the formation is how organizations end up with well-trained leaders and unchanged results."
 
-**Sequence always: system first, then the individual.** Never reverse it or describe formation without the system layer.
+**Sequence always: the system before the training, then formation of the leaders within it.** Never reverse it or describe formation without the system layer. Do not use "systems before individuals" — it implies people come second; the system is designed _for_ the individual. Frame it as sequence of work ("systems before training"), not priority of people.
 
 **Locked hero headline:** "Design the system. Form the leader." (Two-part, splits across the hero layout. The full positioning line — "Formation begins with the system, not the individual." — appears in the statement band directly below.)
 
 **Never use:**
+
 - "Only 10% of training transfers to the job." (Fabricated / discredited.)
 - Any "first 100 days" promise on transition work.
 
@@ -183,4 +186,4 @@ A single-row "trusted by" / "selected clients" strip near the top of the homepag
 3. **Strategic Leadership & Culture Transformation** — org-wide, multi-month/year mandate combining training, assessment, coaching, culture measurement under one governed programme with PMO rigour and board-reportable outcomes.
 4. **Embedded Leadership Advisory Retainer** — standing retained advisory relationship for a CEO/CHRO/board; proximity and counsel. Typically a second engagement after a first project proves delivery.
 
-Methodology pillars: systems before individuals; formation over instruction; named, structured frameworks; pattern recognition as a leadership skill; rigour and accountability. Evidence base (proof moment): Beer, Finnström & Schrader (Harvard, fallacy of programmatic change); Rouiller & Goldstein (transfer climate = 54% of variance in transfer); Blume et al. (meta-analysis of 89 studies). Never pair this with the discredited "10%" claim.
+Methodology pillars: systems before training; formation over instruction; named, structured frameworks; pattern recognition as a leadership skill; rigour and accountability. Evidence base (proof moment): Beer, Finnström & Schrader (Harvard, fallacy of programmatic change); Rouiller & Goldstein (transfer climate = 54% of variance in transfer); Blume et al. (meta-analysis of 89 studies). Never pair this with the discredited "10%" claim.
