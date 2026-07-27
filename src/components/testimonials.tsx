@@ -75,9 +75,6 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
             }`}
           />
         ))}
-        <span className="ml-4 font-mono text-[12px] text-[color:var(--text-faint)]">
-          {String(selected + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
-        </span>
       </div>
     </div>
   );
