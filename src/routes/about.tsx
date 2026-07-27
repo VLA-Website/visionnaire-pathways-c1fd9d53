@@ -3,6 +3,13 @@ import { Link } from "@tanstack/react-router";
 import { Building2, Users, TrendingUp, Landmark, Eye, Target } from "lucide-react";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import buildingBg from "@/assets/vla-building-dark.png.asset.json";
+import israelImg from "@/assets/team/israel.jpg.asset.json";
+import oghenemaeroImg from "@/assets/team/oghenemaero.jpg.asset.json";
+import oluwatobiImg from "@/assets/team/oluwatobi.jpg.asset.json";
+import davidImg from "@/assets/team/david.jpg.asset.json";
+import fifeImg from "@/assets/team/fife.jpg.asset.json";
+import emmanuelImg from "@/assets/team/emmanuel.jpg.asset.json";
+import favourImg from "@/assets/team/favour.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -78,46 +85,29 @@ function About() {
   return AboutBody();
 }
 
-type Person = { name: string; role: string };
+type Person = { name: string; role: string; image: string };
 
 const PRINCIPALS: Person[] = [
-  { name: "Israel Adeloye", role: "President" },
-  { name: "Oghenemaero Oghale", role: "Vice-President" },
+  { name: "Israel Adeloye", role: "President", image: israelImg.url },
+  { name: "Oghenemaero Oghale", role: "Vice-President", image: oghenemaeroImg.url },
 ];
 
 const TEAM: Person[] = [
-  { name: "Oluwatobi Ayodeji", role: "Principal Consultant" },
-  { name: "David Bala", role: "Business Development & Communications" },
-  { name: "Fife Oluwabunmi", role: "Chief Operating Officer" },
-  { name: "Emmanuel Jamaica", role: "Research & Measurement Lead" },
+  { name: "Oluwatobi Ayodeji", role: "Principal Consultant", image: oluwatobiImg.url },
+  { name: "David Bala", role: "Business Development & Communications", image: davidImg.url },
+  { name: "Fife Oluwabunmi", role: "Chief Operating Officer", image: fifeImg.url },
+  { name: "Emmanuel Jamaica", role: "Research & Measurement Lead", image: emmanuelImg.url },
+  { name: "Favour Waziri", role: "Foundation Manager", image: favourImg.url },
 ];
 
-function Headshot({ name }: { name: string }) {
-  const initials = name
-    .split(" ")
-    .map((n) => n[0])
-    .slice(0, 2)
-    .join("");
+function Headshot({ name, src }: { name: string; src: string }) {
   return (
-    <div
-      className="relative aspect-[4/5] w-full border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)]"
-      role="img"
-      aria-label={`Placeholder headshot — ${name}`}
-    >
-      <div className="absolute left-3 top-3">
-        <span className="eyebrow text-[color:var(--text-faint)]">Headshot</span>
-      </div>
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span className="font-display text-[44px] text-[color:var(--text-faint)] md:text-[60px]">
-          {initials}
-        </span>
-      </div>
-      <div
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          background:
-            "repeating-linear-gradient(135deg, transparent 0 22px, rgba(255,255,255,0.04) 22px 23px)",
-        }}
+    <div className="relative aspect-[4/5] w-full overflow-hidden border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)]">
+      <img
+        src={src}
+        alt={name}
+        loading="lazy"
+        className="h-full w-full object-cover grayscale transition duration-500 hover:grayscale-0"
       />
     </div>
   );
@@ -126,7 +116,7 @@ function Headshot({ name }: { name: string }) {
 function PersonCard({ person }: { person: Person }) {
   return (
     <article>
-      <Headshot name={person.name} />
+      <Headshot name={person.name} src={person.image} />
       <h4 className="mt-5 font-display text-[18px] font-semibold text-white md:text-[20px]">
         {person.name}
       </h4>
