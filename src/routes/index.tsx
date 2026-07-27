@@ -5,6 +5,7 @@ import statementBg from "@/assets/statement-bg.jpg.asset.json";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import { LogoMarquee } from "@/components/logo-marquee";
+import { Testimonials } from "@/components/testimonials";
 
 export const Route = createFileRoute("/")({
   head: () => ({
