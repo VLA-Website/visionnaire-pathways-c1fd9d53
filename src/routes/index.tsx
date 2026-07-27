@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
 import statementBg from "@/assets/statement-bg.jpg.asset.json";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
+import transitionImg from "@/assets/offerings/transition.jpg.asset.json";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import { LogoMarquee } from "@/components/logo-marquee";
 import { Testimonials } from "@/components/testimonials";
