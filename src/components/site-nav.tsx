@@ -203,7 +203,7 @@ export function SiteNav() {
                       </div>
                       <div
                         id="mobile-offerings-sub"
-                        className={`grid overflow-hidden transition-[grid-template-rows] duration-250 ease-out motion-reduce:transition-none ${
+                        className={`grid overflow-hidden transition-[grid-template-rows] duration-[250ms] ease-out motion-reduce:transition-none ${
                           offeringsOpen ? "grid-rows-[1fr] pb-4" : "grid-rows-[0fr]"
                         }`}
                       >
