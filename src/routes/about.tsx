@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { Building2, Users, TrendingUp, Landmark, Eye, Target } from "lucide-react";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
+import { LogoMarquee } from "@/components/logo-marquee";
 import buildingBg from "@/assets/vla-building-dark.png.asset.json";
 import israelImg from "@/assets/team/israel.jpg.asset.json";
 import oghenemaeroImg from "@/assets/team/oghenemaero.jpg.asset.json";
@@ -102,7 +103,7 @@ const TEAM: Person[] = [
 
 function Headshot({ name, src }: { name: string; src: string }) {
   return (
-    <div className="relative aspect-[4/5] w-full overflow-hidden border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)]">
+    <div className="group relative aspect-[4/5] w-full overflow-hidden border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] transition-all duration-300 hover:border-[color:var(--gold)] hover:shadow-[0_20px_50px_-15px_rgba(255,204,0,0.45)]">
       <img
         src={src}
         alt={name}
@@ -131,7 +132,7 @@ function TeamSection() {
       <Container>
         <Eyebrow>The team</Eyebrow>
         <h2 className="mt-4 max-w-[1000px] font-display text-[34px] leading-[1.0] text-white md:text-[50px]">
-          A firm, not a single practice
+          The Visionnaires
           <span className="text-[color:var(--gold)]">.</span>
         </h2>
         <p className="mt-8 max-w-[720px] text-[16px] leading-[1.7] text-[color:var(--text-dim)] md:text-[17px]">
@@ -141,7 +142,7 @@ function TeamSection() {
 
         <div className="mt-14">
           <div className="eyebrow text-[color:var(--text-faint)]">Direction</div>
-          <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2 md:gap-10">
+          <div className="mt-6 grid max-w-[720px] grid-cols-1 gap-8 sm:grid-cols-2 md:gap-10">
             {PRINCIPALS.map((p) => (
               <PersonCard key={p.name} person={p} />
             ))}
@@ -267,17 +268,8 @@ function AboutBody() {
       {/* 2c. CLIENT LOGOS STRIP */}
       <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[100px]">
         <Container>
-          <Eyebrow tone="faint">Selected engagements</Eyebrow>
-          <div className="mt-10 grid grid-cols-2 items-center gap-10 md:grid-cols-6">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div
-                key={i}
-                className="flex h-12 items-center justify-center text-[12px] uppercase tracking-[0.15em] text-white/45 transition-opacity duration-200 hover:text-white"
-              >
-                client logo
-              </div>
-            ))}
-          </div>
+          <Eyebrow tone="faint">Trusted by</Eyebrow>
+          <LogoMarquee />
         </Container>
       </section>
 
