@@ -256,19 +256,8 @@ function Home() {
       {/* 3. CLIENT LOGOS STRIP */}
       <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[100px]">
         <Container>
-          <Eyebrow tone="faint">Selected engagements</Eyebrow>
-          <div className="mt-10 grid grid-cols-2 items-center gap-10 md:grid-cols-6">
-            {["client logo", "client logo", "client logo", "client logo", "client logo", "client logo"].map(
-              (label, i) => (
-                <div
-                  key={i}
-                  className="flex h-12 items-center justify-center text-[12px] uppercase tracking-[0.15em] text-white/45 transition-opacity duration-200 hover:text-white"
-                >
-                  {label}
-                </div>
-              ),
-            )}
-          </div>
+          <Eyebrow tone="faint">Trusted by</Eyebrow>
+          <LogoMarquee />
         </Container>
       </section>
 
