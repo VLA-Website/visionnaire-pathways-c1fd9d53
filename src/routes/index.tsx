@@ -228,10 +228,9 @@ function Home() {
         {/* Background image — fit to section width */}
         <div
           aria-hidden
-          className="absolute inset-0 bg-no-repeat bg-center grayscale opacity-45"
+          className="absolute inset-0 bg-cover bg-center grayscale opacity-45"
           style={{
             backgroundImage: `url(${statementBg.url})`,
-            backgroundSize: "100% auto",
           }}
         />
         {/* Left-side blur + darken for text contrast */}
