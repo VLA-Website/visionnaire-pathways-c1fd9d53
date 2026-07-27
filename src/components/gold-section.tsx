@@ -100,7 +100,7 @@ export function NumberedRow({
   const inner = (
     <>
       <div
-        className="font-display text-[44px] leading-none md:text-[56px] transition-colors duration-200 group-hover:text-[color:var(--gold)] group-focus-visible:text-[color:var(--gold)]"
+        className="font-display text-[44px] leading-none md:text-[56px] transition-colors duration-200 group-hover:text-white group-focus-visible:text-white"
         style={{ color: "rgba(0,0,0,0.38)" }}
         aria-hidden
       >
