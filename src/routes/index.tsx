@@ -4,6 +4,7 @@ import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
 import statementBg from "@/assets/statement-bg.jpg.asset.json";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
+import { LogoMarquee } from "@/components/logo-marquee";
 
 export const Route = createFileRoute("/")({
   head: () => ({
