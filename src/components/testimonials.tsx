@@ -44,7 +44,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
                   size={28}
                   strokeWidth={1.5}
                 />
-                <blockquote className="mt-10 md:mt-6 md:pl-16 font-display text-[22px] leading-[1.35] text-white md:text-[34px] md:leading-[1.25]">
+                <blockquote className="mt-10 md:mt-6 md:pl-16 font-display text-[18px] leading-[1.45] text-white md:text-[24px] md:leading-[1.4]">
                   “{t.quote}”
                 </blockquote>
                 <figcaption className="mt-10 md:pl-16 border-t border-[color:var(--line-dark)] pt-6">
