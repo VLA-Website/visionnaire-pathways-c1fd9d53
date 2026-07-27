@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Menu, X, ChevronDown } from "lucide-react";
 import logoHorizontal from "../assets/vla-logo-horizontal-white.png.asset.json";
 
@@ -138,7 +139,7 @@ export function SiteNav() {
         </button>
       </div>
 
-      {open && (
+      {open && typeof document !== "undefined" && createPortal(
         <div
           id="mobile-nav-overlay"
           ref={overlayRef}
@@ -288,7 +289,8 @@ export function SiteNav() {
               </ul>
             </div>
           </nav>
-        </div>
+        </div>,
+        document.body
       )}
     </header>
   );
