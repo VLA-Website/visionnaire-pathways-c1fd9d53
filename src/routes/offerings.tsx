@@ -1,5 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GoldSection, GoldEyebrow, NumberedRow } from "@/components/gold-section";
+import transitionImg from "@/assets/offerings/transition.jpg.asset.json";
+import developmentImg from "@/assets/offerings/development.jpg.asset.json";
+import strategyImg from "@/assets/offerings/strategy.jpg.asset.json";
+import embeddedImg from "@/assets/offerings/embedded.jpg.asset.json";
 
 export const Route = createFileRoute("/offerings")({
   head: () => ({
@@ -71,23 +75,23 @@ function GridLines() {
   );
 }
 
-function ImagePlaceholder({ label }: { label: string }) {
+function OfferingImage({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="relative aspect-[4/5] w-full border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)]">
-      <div className="absolute left-4 top-4">
-        <span className="eyebrow text-[color:var(--text-faint)]">{label}</span>
-      </div>
-      <div className="pointer-events-none absolute inset-0 opacity-40">
-        <div className="absolute left-0 top-0 h-px w-full bg-[color:var(--line-dark)]" />
-        <div className="absolute left-0 bottom-0 h-px w-full bg-[color:var(--line-dark)]" />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "repeating-linear-gradient(135deg, transparent 0 22px, rgba(255,255,255,0.04) 22px 23px)",
-          }}
-        />
-      </div>
+    <div className="relative aspect-[4/5] w-full overflow-hidden border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)]">
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className="h-full w-full object-cover grayscale transition-all duration-500 hover:grayscale-0 hover:scale-[1.02]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(to top, rgba(14,14,14,0.55) 0%, rgba(14,14,14,0.15) 40%, transparent 100%)",
+        }}
+      />
     </div>
   );
 }
@@ -250,7 +254,7 @@ function Offerings() {
               </WhoItsFor>
             </div>
             <div className="md:col-span-5">
-              <ImagePlaceholder label="Image — deal / boardroom" />
+              <OfferingImage src={transitionImg.url} alt="Transition Leadership Advisory" />
             </div>
           </div>
         </Container>
@@ -264,7 +268,7 @@ function Offerings() {
         <Container>
           <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-16">
             <div className="order-2 md:order-1 md:col-span-5">
-              <ImagePlaceholder label="Image — immersion session" />
+              <OfferingImage src={developmentImg.url} alt="Leadership Capability Development" />
             </div>
             <div className="order-1 md:order-2 md:col-span-7">
               <OfferingHeader n="02" title="Leadership Capability Development" />
@@ -366,7 +370,7 @@ function Offerings() {
               </WhoItsFor>
             </div>
             <div className="md:col-span-5">
-              <ImagePlaceholder label="Image — programme governance" />
+              <OfferingImage src={strategyImg.url} alt="Strategic Leadership & Culture Transformation" />
             </div>
           </div>
         </Container>
@@ -380,7 +384,7 @@ function Offerings() {
         <Container>
           <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-16">
             <div className="order-2 md:order-1 md:col-span-5">
-              <ImagePlaceholder label="Image — advisory counsel" />
+              <OfferingImage src={embeddedImg.url} alt="Embedded Leadership Advisory Retainer" />
             </div>
             <div className="order-1 md:order-2 md:col-span-7">
               <OfferingHeader n="04" title="Embedded Leadership Advisory Retainer" />

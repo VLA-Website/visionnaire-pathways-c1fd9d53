@@ -5,6 +5,7 @@ import statementBg from "@/assets/statement-bg.jpg.asset.json";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import { LogoMarquee } from "@/components/logo-marquee";
+import { Testimonials } from "@/components/testimonials";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -397,46 +398,35 @@ function Home() {
         </Container>
       </section>
 
-      {/* 6. EVIDENCE + STATS */}
+      {/* 6. TESTIMONIALS */}
       <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[130px]">
         <Container>
-          <Eyebrow>Evidence-led</Eyebrow>
-          <p className="mt-6 max-w-[820px] text-[17px] leading-[1.7] text-[color:var(--text-dim)] md:text-[19px] md:leading-[1.6]">
-            Our core argument is not opinion. It is supported by research on why leadership training
-            fails when the system is left untouched, and quantified.
-          </p>
-
-          <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3">
-            {[
-              {
-                n: "54%",
-                l: "of the variance in whether training changes behaviour",
-                gold: true,
-              },
-              { n: "1,000+", l: "leaders formed to date" },
-              { n: "6+", l: "years of measured impact" },
-            ].map((s) => (
-              <div key={s.n}>
-                <div
-                  className={`font-display text-[52px] leading-none md:text-[60px] ${
-                    s.gold ? "text-[color:var(--gold)]" : "text-white"
-                  }`}
-                >
-                  {s.n}
-                </div>
-                <div className="mt-4 max-w-[280px] text-[14px] leading-[1.6] text-[color:var(--text-dim)]">
-                  {s.l}
-                </div>
-              </div>
-            ))}
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <Eyebrow>Testimonials</Eyebrow>
+              <h2 className="mt-4 max-w-[820px] font-display text-[34px] leading-[1.0] text-white md:text-[50px]">
+                What our clients say
+                <span className="text-[color:var(--gold)]">.</span>
+              </h2>
+            </div>
           </div>
-
-          <div className="mt-16 flex flex-wrap gap-x-8 gap-y-3 border-t border-[color:var(--line-dark)] pt-6 text-[12px] uppercase tracking-[0.12em] text-[color:var(--text-faint)]">
-            <span>Beer, Finnström & Schrader — Harvard</span>
-            <span className="text-[color:var(--line-dark)]">·</span>
-            <span>Rouiller & Goldstein, 1993</span>
-            <span className="text-[color:var(--line-dark)]">·</span>
-            <span>Blume et al. — 89-study meta-analysis</span>
+          <div className="mt-12">
+            <Testimonials
+              items={[
+                {
+                  quote:
+                    "I would recommend the academy. It's obvious they have done their necessary due diligence to perfect their content and delivery methods to be received properly enough for positive change.",
+                  name: "Chief Executive Officer",
+                  title: "LuxNet Ltd",
+                },
+                {
+                  quote:
+                    "VLA reframed how our leadership team thinks about culture. Their diagnostic surfaced patterns we had been living with for years, and the intervention that followed was rigorous, structured, and measurable.",
+                  name: "Group Head of People",
+                  title: "Pan-African Financial Services Group",
+                },
+              ]}
+            />
           </div>
         </Container>
       </section>
