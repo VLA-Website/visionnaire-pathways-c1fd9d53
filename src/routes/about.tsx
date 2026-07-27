@@ -128,7 +128,7 @@ function PersonCard({ person }: { person: Person }) {
 
 function TeamSection() {
   return (
-    <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[130px]">
+    <section id="team" className="bg-[color:var(--charcoal)] py-[72px] md:py-[130px]">
       <Container>
         <Eyebrow>The team</Eyebrow>
         <h2 className="mt-4 max-w-[1000px] font-display text-[34px] leading-[1.0] text-white md:text-[50px]">
