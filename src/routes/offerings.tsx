@@ -254,7 +254,7 @@ function Offerings() {
               </WhoItsFor>
             </div>
             <div className="md:col-span-5">
-              <ImagePlaceholder label="Image — deal / boardroom" />
+              <OfferingImage src={transitionImg.url} alt="Transition Leadership Advisory" />
             </div>
           </div>
         </Container>
@@ -268,7 +268,7 @@ function Offerings() {
         <Container>
           <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-16">
             <div className="order-2 md:order-1 md:col-span-5">
-              <ImagePlaceholder label="Image — immersion session" />
+              <OfferingImage src={developmentImg.url} alt="Leadership Capability Development" />
             </div>
             <div className="order-1 md:order-2 md:col-span-7">
               <OfferingHeader n="02" title="Leadership Capability Development" />
@@ -370,7 +370,7 @@ function Offerings() {
               </WhoItsFor>
             </div>
             <div className="md:col-span-5">
-              <ImagePlaceholder label="Image — programme governance" />
+              <OfferingImage src={strategyImg.url} alt="Strategic Leadership & Culture Transformation" />
             </div>
           </div>
         </Container>
@@ -384,7 +384,7 @@ function Offerings() {
         <Container>
           <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-16">
             <div className="order-2 md:order-1 md:col-span-5">
-              <ImagePlaceholder label="Image — advisory counsel" />
+              <OfferingImage src={embeddedImg.url} alt="Embedded Leadership Advisory Retainer" />
             </div>
             <div className="order-1 md:order-2 md:col-span-7">
               <OfferingHeader n="04" title="Embedded Leadership Advisory Retainer" />
