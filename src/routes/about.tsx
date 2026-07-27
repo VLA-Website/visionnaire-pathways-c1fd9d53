@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
+import { Building2, Users, TrendingUp, Landmark, Eye, Target } from "lucide-react";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import buildingBg from "@/assets/vla-building-dark.png.asset.json";
 
@@ -75,6 +75,103 @@ function GridLines() {
 }
 
 function About() {
+  return AboutBody();
+}
+
+type Person = { name: string; role: string };
+
+const PRINCIPALS: Person[] = [
+  { name: "Israel Adeloye", role: "President" },
+  { name: "Oghenemaero Oghale", role: "Vice-President" },
+];
+
+const TEAM: Person[] = [
+  { name: "Oluwatobi Ayodeji", role: "Principal Consultant" },
+  { name: "David Bala", role: "Business Development & Communications" },
+  { name: "Fife Oluwabunmi", role: "Chief Operating Officer" },
+  { name: "Emmanuel Jamaica", role: "Research & Measurement Lead" },
+];
+
+function Headshot({ name }: { name: string }) {
+  const initials = name
+    .split(" ")
+    .map((n) => n[0])
+    .slice(0, 2)
+    .join("");
+  return (
+    <div
+      className="relative aspect-[4/5] w-full border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)]"
+      role="img"
+      aria-label={`Placeholder headshot — ${name}`}
+    >
+      <div className="absolute left-3 top-3">
+        <span className="eyebrow text-[color:var(--text-faint)]">Headshot</span>
+      </div>
+      <div className="absolute inset-0 flex items-center justify-center">
+        <span className="font-display text-[44px] text-[color:var(--text-faint)] md:text-[60px]">
+          {initials}
+        </span>
+      </div>
+      <div
+        className="pointer-events-none absolute inset-0 opacity-40"
+        style={{
+          background:
+            "repeating-linear-gradient(135deg, transparent 0 22px, rgba(255,255,255,0.04) 22px 23px)",
+        }}
+      />
+    </div>
+  );
+}
+
+function PersonCard({ person }: { person: Person }) {
+  return (
+    <article>
+      <Headshot name={person.name} />
+      <h4 className="mt-5 font-display text-[18px] font-semibold text-white md:text-[20px]">
+        {person.name}
+      </h4>
+      <div className="mt-2 eyebrow text-[color:var(--gold)]">{person.role}</div>
+    </article>
+  );
+}
+
+function TeamSection() {
+  return (
+    <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[130px]">
+      <Container>
+        <Eyebrow>The team</Eyebrow>
+        <h2 className="mt-4 max-w-[1000px] font-display text-[34px] leading-[1.0] text-white md:text-[50px]">
+          A firm, not a single practice
+          <span className="text-[color:var(--gold)]">.</span>
+        </h2>
+        <p className="mt-8 max-w-[720px] text-[16px] leading-[1.7] text-[color:var(--text-dim)] md:text-[17px]">
+          Our diverse team brings together expertise from various backgrounds in global consulting
+          to provide comprehensive and personalized solutions for our clients.
+        </p>
+
+        <div className="mt-14">
+          <div className="eyebrow text-[color:var(--text-faint)]">Direction</div>
+          <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2 md:gap-10">
+            {PRINCIPALS.map((p) => (
+              <PersonCard key={p.name} person={p} />
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-16">
+          <div className="eyebrow text-[color:var(--text-faint)]">Delivery and development</div>
+          <div className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-6">
+            {TEAM.map((p) => (
+              <PersonCard key={p.name} person={p} />
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function AboutBody() {
   return (
     <>
       {/* 1. HERO */}
@@ -147,25 +244,32 @@ function About() {
       <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[130px]">
         <Container>
           <Eyebrow>Vision &amp; mission</Eyebrow>
-          <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-0">
-            <div className="md:pr-12">
-              <h3 className="font-display text-[28px] font-semibold leading-[1.05] text-white md:text-[36px]">
-                Vision
-              </h3>
-              <p className="mt-6 max-w-[520px] text-[16px] leading-[1.7] text-[color:var(--text-dim)] md:text-[17px]">
-                To build a future where redemptive, transformative, and authentic leadership is the
-                standard, driving organizational and governmental progress.
-              </p>
-            </div>
-            <div className="md:border-l md:border-[color:var(--line-dark)] md:pl-12">
-              <h3 className="font-display text-[28px] font-semibold leading-[1.05] text-white md:text-[36px]">
-                Mission
-              </h3>
-              <p className="mt-6 max-w-[520px] text-[16px] leading-[1.7] text-[color:var(--text-dim)] md:text-[17px]">
-                Equipping organizations and institutions with the leadership capacity needed to
-                drive sustainable performance and compete at scale.
-              </p>
-            </div>
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+            {[
+              {
+                label: "Vision",
+                Icon: Eye,
+                body: "To build a future where redemptive, transformative, and authentic leadership is the standard, driving organizational and governmental progress.",
+              },
+              {
+                label: "Mission",
+                Icon: Target,
+                body: "Equipping organizations and institutions with the leadership capacity needed to drive sustainable performance and compete at scale.",
+              },
+            ].map(({ label, Icon, body }) => (
+              <div
+                key={label}
+                className="border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 md:p-10"
+              >
+                <Icon className="h-7 w-7 text-[color:var(--gold)]" strokeWidth={1.5} aria-hidden />
+                <h3 className="mt-6 font-display text-[28px] font-semibold leading-[1.05] text-white md:text-[36px]">
+                  {label}
+                </h3>
+                <p className="mt-6 max-w-[520px] text-[16px] leading-[1.7] text-[color:var(--text-dim)] md:text-[17px]">
+                  {body}
+                </p>
+              </div>
+            ))}
           </div>
         </Container>
       </section>
@@ -240,6 +344,9 @@ function About() {
           </ul>
         </Container>
       </section>
+
+      {/* 3b. TEAM */}
+      <TeamSection />
 
       {/* 4. HOW WE ENGAGE */}
       <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[130px]">
