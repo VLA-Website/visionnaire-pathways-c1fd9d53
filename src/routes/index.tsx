@@ -277,8 +277,13 @@ function Home() {
           <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-6 md:grid-rows-[auto_auto]">
             {/* Large tall tile */}
             <article className="group border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 transition-colors duration-200 hover:bg-[color:var(--gold)] hover:text-[color:var(--charcoal)] md:col-span-3 md:row-span-2">
-              <div className="mb-6 aspect-[4/3] w-full border border-[color:var(--line-dark)] bg-[color:var(--charcoal-deep)] p-2 text-[11px] uppercase tracking-[0.15em] text-[color:var(--text-faint)]">
-                image placeholder
+              <div className="relative mb-6 aspect-[4/5] w-full overflow-hidden border border-[color:var(--line-dark)] bg-[color:var(--charcoal-deep)]">
+                <img
+                  src={transitionImg.url}
+                  alt="Transition Leadership Advisory"
+                  loading="lazy"
+                  className="h-full w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.02]"
+                />
               </div>
               <h3 className="font-display text-[22px] font-semibold text-white group-hover:text-[color:var(--charcoal)]">
                 Transition Leadership Advisory
