@@ -211,8 +211,8 @@ function Home() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
             <div className="col-span-12 md:col-span-6">
               <p className="max-w-[520px] text-[15px] leading-[1.6] text-[color:var(--text-dim)] md:text-[16px]">
-                We build the leadership a system can hold: designing the system before the training,
-                then forming the leaders within it, so change actually lasts.
+                Build the leadership your system can hold. We design the system before the
+                training, then form the leaders within it, so change actually lasts.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <PrimaryDark to="/contact">Book a discovery call</PrimaryDark>
