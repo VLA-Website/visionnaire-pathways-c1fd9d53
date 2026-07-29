@@ -90,7 +90,7 @@ type Person = { name: string; role: string; image: string };
 
 const PRINCIPALS: Person[] = [
   { name: "Israel Adeloye", role: "President", image: israelImg.url },
-  { name: "Oghenemaero Oghale", role: "Vice-President", image: oghenemaeroImg.url },
+  { name: "Maero Oghale", role: "Vice-President", image: oghenemaeroImg.url },
 ];
 
 const TEAM: Person[] = [
@@ -193,7 +193,7 @@ function AboutBody() {
         />
         <Container className="relative">
           <div className="max-w-[720px]">
-            <Eyebrow>About the firm</Eyebrow>
+            <Eyebrow>About VLA</Eyebrow>
             <h1 className="mt-6 font-display text-[44px] leading-[0.95] tracking-tight text-white md:text-[88px]">
               Designing leadership systems
               <span className="text-[color:var(--gold)]">.</span>
@@ -292,7 +292,7 @@ function AboutBody() {
                 d: "We don\u2019t lecture change; we work until leaders become leaders.",
               },
               {
-                t: "Named, structured frameworks",
+                t: "Structured Frameworks",
                 d: "Every engagement runs on a documented method, not personality.",
               },
               {
@@ -335,7 +335,7 @@ function AboutBody() {
         <Container>
           <Eyebrow>How we engage</Eyebrow>
           <h2 className="mt-4 max-w-[1000px] font-display text-[34px] leading-[1.0] text-white md:text-[50px]">
-            Every engagement begins with a conversation, not a sales presentation.
+            Every engagement begins with a conversation.
           </h2>
 
           <ol className="mt-14 grid grid-cols-1 gap-0 md:grid-cols-4">
