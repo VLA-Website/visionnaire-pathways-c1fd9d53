@@ -1,26 +1,14 @@
-import logoHorizontal from "../assets/vla-logo-horizontal-white.png.asset.json";
+import logoAlt from "../assets/vla-logo-alt.png.asset.json";
 
-/**
- * Gold variant of the horizontal VLA logo.
- * The source artwork is white on transparency, so we mask it and fill with brand gold.
- */
+/** Alternate horizontal VLA logo (full-colour artwork). */
 export function VlaLogo({ className = "" }: { className?: string }) {
   return (
-    <span
-      role="img"
-      aria-label="Visionnaire Leadership Academy"
-      className={`inline-block bg-[color:var(--gold)] ${className}`}
-      style={{
-        aspectRatio: "1000 / 260",
-        WebkitMaskImage: `url(${logoHorizontal.url})`,
-        maskImage: `url(${logoHorizontal.url})`,
-        WebkitMaskRepeat: "no-repeat",
-        maskRepeat: "no-repeat",
-        WebkitMaskPosition: "left center",
-        maskPosition: "left center",
-        WebkitMaskSize: "contain",
-        maskSize: "contain",
-      }}
+    <img
+      src={logoAlt.url}
+      alt="Visionnaire Leadership Academy"
+      width={1920}
+      height={673}
+      className={`inline-block w-auto object-contain object-left ${className}`}
     />
   );
 }
