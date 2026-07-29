@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
 import statementBg from "@/assets/statement-bg.jpg.asset.json";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
@@ -116,29 +116,12 @@ function HeroObject() {
 
 function Home() {
   const heroRef = useRef<HTMLElement | null>(null);
-  const [cursor, setCursor] = useState<{ x: number; y: number; active: boolean }>({
-    x: 50,
-    y: 50,
-    active: false,
-  });
-
-  const handleHeroMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = heroRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setCursor({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-      active: true,
-    });
-  };
 
   return (
     <>
       {/* 1. HERO */}
       <section
         ref={heroRef}
-        onMouseMove={handleHeroMove}
-        onMouseLeave={() => setCursor((c) => ({ ...c, active: false }))}
         className="relative h-[calc(100vh-64px)] min-h-[600px] overflow-hidden bg-[color:var(--vla-black)]"
       >
         {/* Background image — very low opacity, grayscale */}
@@ -146,15 +129,6 @@ function Home() {
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-cover bg-center grayscale opacity-10"
           style={{ backgroundImage: `url(${heroBg.url})` }}
-        />
-        {/* Mouse-follow soft gradient */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-          style={{
-            opacity: cursor.active ? 1 : 0,
-            background: `radial-gradient(circle 380px at ${cursor.x}% ${cursor.y}%, rgba(201,162,39,0.22), rgba(201,162,39,0.08) 40%, transparent 70%)`,
-          }}
         />
         {/* vertical grid lines */}
         <div className="pointer-events-none absolute inset-0">
@@ -374,7 +348,7 @@ function Home() {
                 d: "We do not lecture people into change; we work with them until they become leaders.",
               },
               {
-                t: "Named, structured frameworks",
+                t: "Structured Frameworks",
                 d: "Every engagement runs on a documented method, not personality-led facilitation.",
               },
               {
