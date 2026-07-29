@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
 import statementBg from "@/assets/statement-bg.jpg.asset.json";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
@@ -348,7 +348,7 @@ function Home() {
                 d: "We do not lecture people into change; we work with them until they become leaders.",
               },
               {
-                t: "Named, structured frameworks",
+                t: "Structured Frameworks",
                 d: "Every engagement runs on a documented method, not personality-led facilitation.",
               },
               {
