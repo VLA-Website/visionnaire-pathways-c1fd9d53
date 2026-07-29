@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import logoHorizontal from "../assets/vla-logo-horizontal-white.png.asset.json";
+import { VlaLogo } from "./vla-logo";
 
 export function SiteFooter() {
   return (
     <footer className="bg-[color:var(--charcoal)] text-white">
       <div className="mx-auto grid max-w-[1240px] gap-12 px-6 py-20 md:grid-cols-12 md:px-12">
         <div className="md:col-span-5">
-          <img src={logoHorizontal.url} alt="Visionnaire Leadership Academy" className="h-14 w-auto md:h-16" />
+          <VlaLogo className="h-14 w-auto md:h-16" />
           <p className="mt-6 max-w-[420px] text-[15px] leading-[1.7] text-[color:var(--text-dim)]">
             A leadership advisory and formation firm that builds leadership capacity by working on
             the system before the training.

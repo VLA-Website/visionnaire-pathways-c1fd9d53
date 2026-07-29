@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Menu, X, ChevronDown } from "lucide-react";
-import logoHorizontal from "../assets/vla-logo-horizontal-white.png.asset.json";
+import { VlaLogo } from "./vla-logo";
 
 const links = [
   { to: "/", label: "Home" },
@@ -95,7 +95,7 @@ export function SiteNav() {
     <header className="sticky top-0 z-50 w-full border-b border-[color:var(--line-dark)] bg-[color:var(--vla-black)]/95 py-4 backdrop-blur">
       <div className="mx-auto flex max-w-[1240px] items-center justify-between px-6 md:px-12">
         <Link to="/" className="flex items-center" aria-label="Visionnaire Leadership Academy — home">
-          <img src={logoHorizontal.url} alt="Visionnaire Leadership Academy" className="h-12 w-auto md:h-14" />
+          <VlaLogo className="h-12 w-auto md:h-14" />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
@@ -156,7 +156,7 @@ export function SiteNav() {
               aria-label="Visionnaire Leadership Academy — home"
               className="flex items-center"
             >
-              <img src={logoHorizontal.url} alt="Visionnaire Leadership Academy" className="h-12 w-auto md:h-14" />
+              <VlaLogo className="h-12 w-auto md:h-14" />
             </Link>
             <button
               ref={closeBtnRef}
