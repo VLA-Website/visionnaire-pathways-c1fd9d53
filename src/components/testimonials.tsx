@@ -61,20 +61,26 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
         </div>
       </div>
 
-      <div className="mt-8 flex items-center gap-3">
-        {Array.from({ length: count }).map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => scrollTo(i)}
-            aria-label={`Go to testimonial ${i + 1}`}
-            className={`h-[2px] transition-all duration-300 ${
-              selected === i
-                ? "w-10 bg-[color:var(--gold)]"
-                : "w-6 bg-[color:var(--line-dark)] hover:bg-white/40"
-            }`}
-          />
-        ))}
+      <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-3">
+          {Array.from({ length: count }).map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => scrollTo(i)}
+              aria-label={`Go to testimonial ${i + 1}`}
+              className={`h-[2px] transition-all duration-300 ${
+                selected === i
+                  ? "w-10 bg-[color:var(--gold)]"
+                  : "w-6 bg-[color:var(--line-dark)] hover:bg-white/40"
+              }`}
+            />
+          ))}
+        </div>
+        <div className="flex items-center gap-2 text-[14px] text-[color:var(--text-dim)]">
+          <span className="text-[color:var(--gold)]">★★★★★</span>
+          <span>Client satisfaction is 5 stars</span>
+        </div>
       </div>
     </div>
   );

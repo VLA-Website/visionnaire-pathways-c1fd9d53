@@ -266,7 +266,7 @@ function Home() {
                 integration, when the instability window opens.
               </p>
               <Link
-                to="/offerings"
+                to="/solutions"
                 hash="transition-leadership-advisory"
                 className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
               >
@@ -283,7 +283,7 @@ function Home() {
                 Anchored by the Visionnaire Leadership Immersion.
               </p>
               <Link
-                to="/offerings"
+                to="/solutions"
                 hash="leadership-capability-development"
                 className="mt-8 inline-flex items-center gap-2 text-[13px] font-medium text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
               >
@@ -300,7 +300,7 @@ function Home() {
                 Organization-wide change, run as one governed, measured mandate.
               </p>
               <Link
-                to="/offerings"
+                to="/solutions"
                 hash="strategic-leadership-culture-transformation"
                 className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
               >
@@ -318,7 +318,7 @@ function Home() {
                 useful the moment a decision surfaces.
               </p>
               <Link
-                to="/offerings"
+                to="/solutions"
                 hash="embedded-leadership-advisory-retainer"
                 className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
               >
