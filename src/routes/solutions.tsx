@@ -449,8 +449,9 @@ function Solutions() {
             <span className="text-[color:var(--gold)]">.</span>
           </h2>
           <p className="mt-8 max-w-[640px] text-[17px] leading-[1.7] text-[color:var(--text-dim)]">
-            Tell us the leadership challenge you are facing and we will point you to the right
-            engagement, or tell you honestly if we are not the right partner.
+            Tell us the leadership challenge you are facing
+            <br />
+            and we will point you to the right engagement.
           </p>
           <div className="mt-10">
             <Link
