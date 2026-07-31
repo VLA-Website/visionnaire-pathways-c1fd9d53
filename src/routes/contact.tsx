@@ -1,10 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { GoldSection } from "@/components/gold-section";
-
-const WEB3FORMS_ACCESS_KEY =
-  (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined) ??
-  "YOUR_WEB3FORMS_ACCESS_KEY";
+import { WEB3FORMS_ACCESS_KEY } from "@/lib/config";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
