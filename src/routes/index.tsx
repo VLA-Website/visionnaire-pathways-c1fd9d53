@@ -260,8 +260,7 @@ function Home() {
       <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[130px]">
         <Container>
           <div className="flex flex-col gap-4">
-            <Eyebrow>How we engage</Eyebrow>
-
+            <Eyebrow>Our solutions</Eyebrow>
             <h2 className="max-w-[900px] font-display text-[34px] leading-[1.0] text-white md:text-[50px]">
               Four ways we work
             </h2>
@@ -341,6 +340,9 @@ function Home() {
         </Container>
       </section>
 
+      {/* INDUSTRIES MARQUEE */}
+      <IndustryMarquee />
+
       {/* 5. METHODOLOGY */}
       <section className="bg-[color:var(--charcoal-deep)] py-[72px] md:py-[130px]">
         <Container>
@@ -412,9 +414,9 @@ function Home() {
                 },
                 {
                   quote:
-                    "VLA reframed how our leadership team thinks about culture. Their diagnostic surfaced patterns we had been living with for years, and the intervention that followed was rigorous, structured, and measurable.",
-                  name: "Group Head of People",
-                  title: "Pan-African Financial Services Group",
+                    "The training was insightful, practical, and highly engaging. It provided clear, actionable leadership strategies that can be applied immediately in the workplace, making it valuable for professionals at all levels.",
+                  name: "Client Support Manager",
+                  title: "African Real Estate Company",
                 },
               ]}
             />
