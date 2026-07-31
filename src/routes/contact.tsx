@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect } from "react";
 import { GoldSection } from "@/components/gold-section";
 
 export const Route = createFileRoute("/contact")({
