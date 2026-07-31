@@ -8,23 +8,23 @@ import embeddedImg from "@/assets/offerings/embedded.jpg.asset.json";
 export const Route = createFileRoute("/solutions")({
   head: () => ({
     meta: [
-      { title: "Offerings — Visionnaire Leadership Academy" },
+      { title: "Solutions — Visionnaire Leadership Academy" },
       {
         name: "description",
         content:
           "Four ways Visionnaire Leadership Academy engages: transition advisory, capability development, culture transformation, and embedded retainer.",
       },
-      { property: "og:title", content: "Offerings — Visionnaire Leadership Academy" },
+      { property: "og:title", content: "Solutions — Visionnaire Leadership Academy" },
       {
         property: "og:description",
         content:
-          "Four public engagement types, each designed for a distinct point of need. All run on one principle: design the system before forming the leaders within it.",
+          "Four solution types, each designed for a distinct point of need. All run on one principle: design the system before forming the leaders within it.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Offerings,
+  component: Solutions,
 });
 
 const Container = ({
