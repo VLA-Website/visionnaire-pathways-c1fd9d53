@@ -184,7 +184,7 @@ function Solutions() {
       </section>
 
       {/* 2. ANCHOR ROW */}
-      <section className="sticky top-[64px] z-30 border-y border-[color:var(--line-dark)] bg-[color:var(--charcoal)]/95 backdrop-blur">
+      <section className="border-y border-[color:var(--line-dark)] bg-[color:var(--charcoal)]/95 backdrop-blur">
         <Container>
           <ul className="grid grid-cols-1 md:grid-cols-4">
             {SOLUTIONS.map((s, i) => (
