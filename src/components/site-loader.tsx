@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import submark from "@/assets/vla-submark-white.png.asset.json";
+import submark from "@/assets/vla-submark.png.asset.json";
 
 export function SiteLoader() {
   const [done, setDone] = useState(false);
