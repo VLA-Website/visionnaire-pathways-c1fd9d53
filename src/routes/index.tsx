@@ -291,32 +291,18 @@ function Home() {
               </div>
             </article>
 
-            {/* Leadership Capability Development — image background */}
-            <article className="group relative overflow-hidden border border-[color:var(--line-dark)] p-8 text-white md:col-span-3">
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-cover bg-center"
-                style={{
-                  backgroundImage:
-                    "url(https://res.cloudinary.com/dutxmtr5k/image/upload/v1785174416/development_kh2xfq.jpg)",
-                }}
-              />
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-[#0E0E0E]/90 via-[#0E0E0E]/70 to-[#0E0E0E]/50"
-              />
-              <div className="relative z-10">
-                <h3 className="font-display text-[22px] font-semibold">
-                  Leadership Capability Development
-                </h3>
-                <p className="mt-4 text-[15px] leading-[1.7] text-white/80">
-                  Anchored by the Visionnaire Leadership Immersion.
-                </p>
-                <div className="mt-8">
-                  <BentoCta to="/solutions" hash="leadership-capability-development">
-                    Learn more
-                  </BentoCta>
-                </div>
+            {/* Gold accent tile — gold on hover only */}
+            <article className="group border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 text-white transition-colors duration-200 hover:bg-[color:var(--gold)] hover:text-[color:var(--charcoal)] md:col-span-3">
+              <h3 className="font-display text-[22px] font-semibold">
+                Leadership Capability Development
+              </h3>
+              <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)] group-hover:text-[color:var(--charcoal)]">
+                Anchored by the Visionnaire Leadership Immersion.
+              </p>
+              <div className="mt-8">
+                <BentoCta to="/solutions" hash="leadership-capability-development">
+                  Learn more
+                </BentoCta>
               </div>
             </article>
 
