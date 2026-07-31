@@ -260,37 +260,34 @@ function Home() {
       <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[130px]">
         <Container>
           <div className="flex flex-col gap-4">
-            <Eyebrow>Our Solutions</Eyebrow>
+            <Eyebrow>How we engage</Eyebrow>
             <h2 className="max-w-[900px] font-display text-[34px] leading-[1.0] text-white md:text-[50px]">
               Four ways we work
             </h2>
           </div>
 
           <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-6 md:grid-rows-[auto_auto]">
-            {/* Large tall tile — Transition Leadership Advisory */}
-            <article className="group relative overflow-hidden border border-[color:var(--line-dark)] p-8 text-white md:col-span-3 md:row-span-2">
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: `url(${transitionImg.url})` }}
-              />
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-[#0E0E0E]/90 via-[#0E0E0E]/70 to-[#0E0E0E]/50"
-              />
-              <div className="relative z-10">
-                <h3 className="font-display text-[22px] font-semibold">
-                  Transition Leadership Advisory
-                </h3>
-                <p className="mt-4 text-[15px] leading-[1.7] text-white/80">
-                  Steadying the leadership team through acquisitions, mergers, and post-deal
-                  integration, when the instability window opens.
-                </p>
-                <div className="mt-8">
-                  <BentoCta to="/solutions" hash="transition-leadership-advisory">
-                    Learn more
-                  </BentoCta>
-                </div>
+            {/* Large tall tile */}
+            <article className="group border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 transition-colors duration-200 hover:bg-[color:var(--gold)] hover:text-[color:var(--charcoal)] md:col-span-3 md:row-span-2">
+              <div className="relative mb-6 aspect-[4/5] w-full overflow-hidden border border-[color:var(--line-dark)] bg-[color:var(--charcoal-deep)]">
+                <img
+                  src={transitionImg.url}
+                  alt="Transition Leadership Advisory"
+                  loading="lazy"
+                  className="h-full w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.02]"
+                />
+              </div>
+              <h3 className="font-display text-[22px] font-semibold text-white group-hover:text-[color:var(--charcoal)]">
+                Transition Leadership Advisory
+              </h3>
+              <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)] group-hover:text-[color:var(--charcoal)]">
+                Steadying the leadership team through acquisitions, mergers, and post-deal
+                integration, when the instability window opens.
+              </p>
+              <div className="mt-8">
+                <BentoCta to="/solutions" hash="transition-leadership-advisory">
+                  Learn more
+                </BentoCta>
               </div>
             </article>
 
@@ -323,62 +320,34 @@ function Home() {
               </div>
             </article>
 
-            {/* Strategic Leadership & Culture Transformation */}
-            <article className="group relative overflow-hidden border border-[color:var(--line-dark)] p-8 text-white md:col-span-3">
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-cover bg-center"
-                style={{
-                  backgroundImage:
-                    "url(https://res.cloudinary.com/dutxmtr5k/image/upload/v1785174414/strategy_yia4ki.jpg)",
-                }}
-              />
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-[#0E0E0E]/90 via-[#0E0E0E]/70 to-[#0E0E0E]/50"
-              />
-              <div className="relative z-10">
-                <h3 className="font-display text-[22px] font-semibold">
-                  Strategic Leadership & Culture Transformation
-                </h3>
-                <p className="mt-4 text-[15px] leading-[1.7] text-white/80">
-                  Organization-wide change, run as one governed, measured mandate.
-                </p>
-                <div className="mt-8">
-                  <BentoCta to="/solutions" hash="strategic-leadership-culture-transformation">
-                    Learn more
-                  </BentoCta>
-                </div>
+            {/* Small tile */}
+            <article className="group border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 transition-colors duration-200 hover:bg-[color:var(--gold)] hover:text-[color:var(--charcoal)] md:col-span-3">
+              <h3 className="font-display text-[22px] font-semibold text-white group-hover:text-[color:var(--charcoal)]">
+                Strategic Leadership & Culture Transformation
+              </h3>
+              <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)] group-hover:text-[color:var(--charcoal)]">
+                Organization-wide change, run as one governed, measured mandate.
+              </p>
+              <div className="mt-8">
+                <BentoCta to="/solutions" hash="strategic-leadership-culture-transformation">
+                  Learn more
+                </BentoCta>
               </div>
             </article>
 
-            {/* Wide bottom tile — Embedded Leadership Advisory Retainer */}
-            <article className="group relative overflow-hidden border border-[color:var(--line-dark)] p-8 text-white md:col-span-6">
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-cover bg-center"
-                style={{
-                  backgroundImage:
-                    "url(https://res.cloudinary.com/dutxmtr5k/image/upload/v1785174414/embedded_tb0ufl.jpg)",
-                }}
-              />
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-[#0E0E0E]/90 via-[#0E0E0E]/70 to-[#0E0E0E]/50"
-              />
-              <div className="relative z-10">
-                <h3 className="font-display text-[22px] font-semibold">
-                  Embedded Leadership Advisory Retainer
-                </h3>
-                <p className="mt-4 max-w-[820px] text-[15px] leading-[1.7] text-white/80">
-                  A standing strategic partner to a CEO, CHRO, or board — counsel close enough to be
-                  useful the moment a decision surfaces.
-                </p>
-                <div className="mt-8">
-                  <BentoCta to="/solutions" hash="embedded-leadership-advisory-retainer">
-                    Learn more
-                  </BentoCta>
-                </div>
+            {/* Wide bottom tile spanning full width */}
+            <article className="group border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 transition-colors duration-200 hover:bg-[color:var(--gold)] hover:text-[color:var(--charcoal)] md:col-span-6">
+              <h3 className="font-display text-[22px] font-semibold text-white group-hover:text-[color:var(--charcoal)]">
+                Embedded Leadership Advisory Retainer
+              </h3>
+              <p className="mt-4 max-w-[820px] text-[15px] leading-[1.7] text-[color:var(--text-dim)] group-hover:text-[color:var(--charcoal)]">
+                A standing strategic partner to a CEO, CHRO, or board — counsel close enough to be
+                useful the moment a decision surfaces.
+              </p>
+              <div className="mt-8">
+                <BentoCta to="/solutions" hash="embedded-leadership-advisory-retainer">
+                  Learn more
+                </BentoCta>
               </div>
             </article>
           </div>
