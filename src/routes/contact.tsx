@@ -158,11 +158,10 @@ function ContactPage() {
         <div className="relative mx-auto max-w-[1240px] px-6 py-[72px] md:px-12 md:py-[130px]">
           <div className="eyebrow text-[color:var(--gold)]">Contact</div>
           <h1 className="font-display mt-6 text-white text-[44px] leading-[0.98] tracking-[-0.02em] md:text-[88px] md:leading-[0.92]">
-            Start with a conversation,<br className="hidden md:block" /> not a pitch.
+            Leadership gaps are invisible from the inside, let's help.
           </h1>
           <p className="mt-8 max-w-[640px] text-[17px] leading-[1.6] text-[color:var(--text-dim)] md:text-[19px]">
-            Every engagement begins with a diagnostic conversation. Tell us the leadership
-            challenge you are facing, and we will tell you honestly whether and how we can help.
+            Every engagement begins with a diagnostic conversation.
           </p>
         </div>
       </section>
@@ -301,17 +300,8 @@ function ContactPage() {
       <GoldSection>
         <div className="mx-auto max-w-[1240px] px-6 md:px-12">
           <p className="font-display max-w-[900px] text-[28px] leading-[1.1] md:text-[44px]">
-            We design the system before we form the leaders within it. That work starts with a conversation.
+            We design the system before we form the leaders within it.
           </p>
-          <div className="mt-10">
-            <a
-              href="#top"
-              className="inline-flex items-center gap-2 bg-[#0E0E0E] px-7 py-[14px] text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-black"
-              style={{ borderRadius: 0 }}
-            >
-              Book a discovery call <span aria-hidden>↗</span>
-            </a>
-          </div>
         </div>
       </GoldSection>
     </>
