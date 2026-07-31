@@ -7,6 +7,7 @@ import transitionImg from "@/assets/offerings/transition.jpg.asset.json";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import { LogoMarquee } from "@/components/logo-marquee";
 import { Testimonials } from "@/components/testimonials";
+import { IndustryMarquee } from "@/components/industry-marquee";
 
 export const Route = createFileRoute("/")({
   head: () => ({
