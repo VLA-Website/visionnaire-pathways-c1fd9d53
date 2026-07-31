@@ -164,7 +164,7 @@ function Home() {
             </h1>
             <div className="col-span-12 md:col-span-4 md:col-start-9 md:text-right">
               <div className="font-display text-[36px] leading-none text-white md:text-[48px]">1,000+</div>
-              <div className="mt-2 text-[14px] text-white">Leaders formed</div>
+              <div className="mt-2 text-[14px] text-white">Leaders built</div>
               <div className="mt-1 text-[12px] text-[color:var(--text-faint)]">
                 Across corporations, boards, and institutions.
               </div>
