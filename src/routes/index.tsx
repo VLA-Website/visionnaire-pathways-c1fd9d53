@@ -83,6 +83,16 @@ const SecondaryDark = ({ to, children }: { to: string; children: React.ReactNode
   </Link>
 );
 
+const BentoCta = ({ to, hash, children }: { to: string; hash?: string; children: React.ReactNode }) => (
+  <Link
+    to={to}
+    hash={hash}
+    className="inline-flex items-center gap-2 bg-[color:var(--vla-black)] px-6 py-[14px] text-[14px] font-medium text-white transition-colors duration-200 hover:text-[color:var(--gold)]"
+  >
+    {children} <span aria-hidden>↗</span>
+  </Link>
+);
+
 /* -------------------------------- Hero SVG ------------------------------ */
 
 function HeroObject() {
@@ -275,9 +285,9 @@ function Home() {
                 integration, when the instability window opens.
               </p>
               <div className="mt-8">
-                <PrimaryDark to="/solutions" hash="transition-leadership-advisory">
+                <BentoCta to="/solutions" hash="transition-leadership-advisory">
                   Learn more
-                </PrimaryDark>
+                </BentoCta>
               </div>
             </article>
 
@@ -290,9 +300,9 @@ function Home() {
                 Anchored by the Visionnaire Leadership Immersion.
               </p>
               <div className="mt-8">
-                <PrimaryDark to="/solutions" hash="leadership-capability-development">
+                <BentoCta to="/solutions" hash="leadership-capability-development">
                   Learn more
-                </PrimaryDark>
+                </BentoCta>
               </div>
             </article>
 
@@ -305,9 +315,9 @@ function Home() {
                 Organization-wide change, run as one governed, measured mandate.
               </p>
               <div className="mt-8">
-                <PrimaryDark to="/solutions" hash="strategic-leadership-culture-transformation">
+                <BentoCta to="/solutions" hash="strategic-leadership-culture-transformation">
                   Learn more
-                </PrimaryDark>
+                </BentoCta>
               </div>
             </article>
 
@@ -321,9 +331,9 @@ function Home() {
                 useful the moment a decision surfaces.
               </p>
               <div className="mt-8">
-                <PrimaryDark to="/solutions" hash="embedded-leadership-advisory-retainer">
+                <BentoCta to="/solutions" hash="embedded-leadership-advisory-retainer">
                   Learn more
-                </PrimaryDark>
+                </BentoCta>
               </div>
             </article>
           </div>
