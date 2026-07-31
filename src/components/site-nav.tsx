@@ -172,7 +172,7 @@ export function SiteNav() {
           <nav className="flex flex-1 flex-col px-6 pb-8 pt-2 md:px-12" aria-label="Mobile primary">
             <ul className="flex flex-col">
               {mobileLinks.map((l) => {
-                const active = isActive(l.to, "hash" in l ? l.hash : undefined);
+                const active = isActive(l.to);
                 if ("expandable" in l && l.expandable) {
                   return (
                     <li key={l.label} className="border-b border-[color:var(--line-dark)]">
@@ -225,11 +225,10 @@ export function SiteNav() {
                     </li>
                   );
                 }
-                const linkProps = "hash" in l && l.hash ? { to: l.to, hash: l.hash } : { to: l.to };
                 return (
                   <li key={l.label} className="border-b border-[color:var(--line-dark)]">
                     <Link
-                      {...linkProps}
+                      to={l.to}
                       onClick={handleNavigate}
                       className={`block py-5 font-display text-[26px] leading-none md:text-[30px] ${
                         active ? "text-[color:var(--gold)]" : "text-white"
