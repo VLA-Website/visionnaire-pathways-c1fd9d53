@@ -190,7 +190,7 @@ function Home() {
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <PrimaryDark to="/contact">Book a discovery call</PrimaryDark>
-                <SecondaryDark to="/offerings">Our offerings</SecondaryDark>
+                <SecondaryDark to="/solutions">Our solutions</SecondaryDark>
               </div>
             </div>
           </div>
@@ -237,7 +237,7 @@ function Home() {
         </Container>
       </section>
 
-      {/* 4. OFFERINGS BENTO */}
+      {/* 4. SOLUTIONS BENTO */}
       <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[130px]">
         <Container>
           <div className="flex flex-col gap-4">
@@ -266,7 +266,7 @@ function Home() {
                 integration, when the instability window opens.
               </p>
               <Link
-                to="/offerings"
+                to="/solutions"
                 hash="transition-leadership-advisory"
                 className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
               >
@@ -283,7 +283,7 @@ function Home() {
                 Anchored by the Visionnaire Leadership Immersion.
               </p>
               <Link
-                to="/offerings"
+                to="/solutions"
                 hash="leadership-capability-development"
                 className="mt-8 inline-flex items-center gap-2 text-[13px] font-medium text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
               >
@@ -300,7 +300,7 @@ function Home() {
                 Organization-wide change, run as one governed, measured mandate.
               </p>
               <Link
-                to="/offerings"
+                to="/solutions"
                 hash="strategic-leadership-culture-transformation"
                 className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
               >
@@ -318,7 +318,7 @@ function Home() {
                 useful the moment a decision surfaces.
               </p>
               <Link
-                to="/offerings"
+                to="/solutions"
                 hash="embedded-leadership-advisory-retainer"
                 className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
               >

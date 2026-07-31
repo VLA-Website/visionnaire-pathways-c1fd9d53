@@ -5,26 +5,26 @@ import developmentImg from "@/assets/offerings/development.jpg.asset.json";
 import strategyImg from "@/assets/offerings/strategy.jpg.asset.json";
 import embeddedImg from "@/assets/offerings/embedded.jpg.asset.json";
 
-export const Route = createFileRoute("/offerings")({
+export const Route = createFileRoute("/solutions")({
   head: () => ({
     meta: [
-      { title: "Offerings — Visionnaire Leadership Academy" },
+      { title: "Solutions — Visionnaire Leadership Academy" },
       {
         name: "description",
         content:
           "Four ways Visionnaire Leadership Academy engages: transition advisory, capability development, culture transformation, and embedded retainer.",
       },
-      { property: "og:title", content: "Offerings — Visionnaire Leadership Academy" },
+      { property: "og:title", content: "Solutions — Visionnaire Leadership Academy" },
       {
         property: "og:description",
         content:
-          "Four public engagement types, each designed for a distinct point of need. All run on one principle: design the system before forming the leaders within it.",
+          "Four solution types, each designed for a distinct point of need. All run on one principle: design the system before forming the leaders within it.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Offerings,
+  component: Solutions,
 });
 
 const Container = ({
@@ -96,7 +96,7 @@ function OfferingImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-const OFFERINGS = [
+const SOLUTIONS = [
   { n: "01", slug: "transition-leadership-advisory", label: "Transition Leadership Advisory" },
   { n: "02", slug: "leadership-capability-development", label: "Leadership Capability Development" },
   {
@@ -163,20 +163,20 @@ function HairlineList({ items }: { items: string[] }) {
   );
 }
 
-function Offerings() {
+function Solutions() {
   return (
     <>
       {/* 1. HERO */}
       <section className="relative overflow-hidden bg-[color:var(--vla-black)] py-[96px] md:py-[160px]">
         <GridLines />
         <Container className="relative">
-          <Eyebrow>Offerings</Eyebrow>
+          <Eyebrow>Solutions</Eyebrow>
           <h1 className="mt-6 max-w-[1080px] font-display text-[44px] leading-[0.95] tracking-tight text-white md:text-[88px]">
-            Four ways we work
+            Our Solutions
             <span className="text-[color:var(--gold)]">.</span>
           </h1>
           <p className="mt-10 max-w-[640px] text-[17px] leading-[1.7] text-[color:var(--text-dim)] md:text-[19px] md:leading-[1.6]">
-            Each offering is designed for a distinct point of need. Each can stand alone or combine
+            Each solution is designed for a distinct point of need. Each can stand alone or combine
             into a broader mandate. All of them run on the same principle: we design the system
             before we form the leaders within it.
           </p>
@@ -187,20 +187,20 @@ function Offerings() {
       <section className="sticky top-[64px] z-30 border-y border-[color:var(--line-dark)] bg-[color:var(--charcoal)]/95 backdrop-blur">
         <Container>
           <ul className="grid grid-cols-1 md:grid-cols-4">
-            {OFFERINGS.map((o, i) => (
+            {SOLUTIONS.map((s, i) => (
               <li
-                key={o.slug}
+                key={s.slug}
                 className={`border-b border-[color:var(--line-dark)] md:border-b-0 ${
                   i > 0 ? "md:border-l md:border-[color:var(--line-dark)]" : ""
                 }`}
               >
                 <a
-                  href={`#${o.slug}`}
+                  href={`#${s.slug}`}
                   className="group flex items-baseline gap-3 px-4 py-5 text-[13px] text-[color:var(--text-dim)] transition-colors hover:text-white"
                 >
-                  <span className="font-mono text-[12px] text-[color:var(--gold)]">{o.n}</span>
+                  <span className="font-mono text-[12px] text-[color:var(--gold)]">{s.n}</span>
                   <span className="border-b border-transparent group-hover:border-[color:var(--gold)]">
-                    {o.label}
+                    {s.label}
                   </span>
                 </a>
               </li>
