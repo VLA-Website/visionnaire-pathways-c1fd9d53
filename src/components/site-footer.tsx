@@ -19,7 +19,7 @@ export function SiteFooter() {
             {[
               { to: "/", label: "Home" },
               { to: "/about", label: "About" },
-              { to: "/offerings", label: "Offerings" },
+              { to: "/solutions", label: "Solutions" },
               { to: "/contact", label: "Contact" },
             ].map((l) => (
               <li key={l.to}>

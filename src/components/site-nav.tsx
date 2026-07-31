@@ -7,18 +7,18 @@ import { VlaLogo } from "./vla-logo";
 const links = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
-  { to: "/offerings", label: "Offerings" },
+  { to: "/solutions", label: "Solutions" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
 const mobileLinks = [
   { to: "/about", label: "About" },
-  { to: "/offerings", label: "Offerings", expandable: true },
+  { to: "/solutions", label: "Solutions", expandable: true },
   { to: "/about", hash: "team", label: "Team" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
-const offeringSubLinks = [
+const solutionSubLinks = [
   { hash: "transition-leadership-advisory", label: "Transition Leadership Advisory" },
   { hash: "leadership-capability-development", label: "Leadership Capability Development" },
   { hash: "strategic-leadership-culture-transformation", label: "Strategic Leadership & Culture Transformation" },
@@ -27,7 +27,7 @@ const offeringSubLinks = [
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
-  const [offeringsOpen, setOfferingsOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
   const openBtnRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
@@ -83,7 +83,7 @@ export function SiteNav() {
 
   const handleNavigate = () => {
     setOpen(false);
-    setOfferingsOpen(false);
+    setSolutionsOpen(false);
   };
 
   const isActive = (to: string, hash?: string) => {
@@ -189,30 +189,30 @@ export function SiteNav() {
                         </Link>
                         <button
                           type="button"
-                          onClick={() => setOfferingsOpen((v) => !v)}
-                          aria-expanded={offeringsOpen}
-                          aria-controls="mobile-offerings-sub"
-                          aria-label={offeringsOpen ? "Collapse offerings" : "Expand offerings"}
+                          onClick={() => setSolutionsOpen((v) => !v)}
+                          aria-expanded={solutionsOpen}
+                          aria-controls="mobile-solutions-sub"
+                          aria-label={solutionsOpen ? "Collapse solutions" : "Expand solutions"}
                           className="ml-2 inline-flex h-11 w-11 items-center justify-center text-white"
                         >
                           <ChevronDown
                             className={`h-5 w-5 transition-transform duration-200 ${
-                              offeringsOpen ? "rotate-180" : ""
+                              solutionsOpen ? "rotate-180" : ""
                             } motion-reduce:transition-none`}
                           />
                         </button>
                       </div>
                       <div
-                        id="mobile-offerings-sub"
+                        id="mobile-solutions-sub"
                         className={`grid overflow-hidden transition-[grid-template-rows] duration-[250ms] ease-out motion-reduce:transition-none ${
-                          offeringsOpen ? "grid-rows-[1fr] pb-4" : "grid-rows-[0fr]"
+                          solutionsOpen ? "grid-rows-[1fr] pb-4" : "grid-rows-[0fr]"
                         }`}
                       >
                         <ul className="min-h-0 flex-col space-y-3 pl-1">
-                          {offeringSubLinks.map((s) => (
+                          {solutionSubLinks.map((s) => (
                             <li key={s.hash}>
                               <Link
-                                to="/offerings"
+                                to="/solutions"
                                 hash={s.hash}
                                 onClick={handleNavigate}
                                 className="block py-1 text-[14px] text-[color:var(--text-dim)] transition-colors hover:text-[color:var(--gold)] active:text-[color:var(--gold)]"

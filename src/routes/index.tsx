@@ -190,7 +190,7 @@ function Home() {
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <PrimaryDark to="/contact">Book a discovery call</PrimaryDark>
-                <SecondaryDark to="/offerings">Our offerings</SecondaryDark>
+                <SecondaryDark to="/solutions">Our solutions</SecondaryDark>
               </div>
             </div>
           </div>
@@ -237,7 +237,7 @@ function Home() {
         </Container>
       </section>
 
-      {/* 4. OFFERINGS BENTO */}
+      {/* 4. SOLUTIONS BENTO */}
       <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[130px]">
         <Container>
           <div className="flex flex-col gap-4">
