@@ -1,8 +1,8 @@
 const INDUSTRIES = [
-  "Venture capital",
+  "Venture Capital",
   "Biotechnology",
   "Manufacturing",
-  "Real estate",
+  "Real Estate",
 ];
 
 function Row() {

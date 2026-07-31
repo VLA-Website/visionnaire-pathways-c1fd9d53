@@ -424,13 +424,9 @@ function AboutBody() {
         <GridLines />
         <Container className="relative">
           <h2 className="max-w-[1000px] font-display text-[36px] leading-[1.0] text-white md:text-[60px]">
-            Start with a conversation, not a pitch
+            Start with a conversation
             <span className="text-[color:var(--gold)]">.</span>
           </h2>
-          <p className="mt-8 max-w-[640px] text-[17px] leading-[1.7] text-[color:var(--text-dim)]">
-            Tell us the leadership challenge you are facing, and we will tell you honestly whether
-            and how we can help.
-          </p>
           <div className="mt-10">
             <Link
               to="/contact"
