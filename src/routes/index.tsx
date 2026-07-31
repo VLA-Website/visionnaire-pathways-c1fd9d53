@@ -261,6 +261,7 @@ function Home() {
         <Container>
           <div className="flex flex-col gap-4">
             <Eyebrow>How we engage</Eyebrow>
+
             <h2 className="max-w-[900px] font-display text-[34px] leading-[1.0] text-white md:text-[50px]">
               Four ways we work
             </h2>
