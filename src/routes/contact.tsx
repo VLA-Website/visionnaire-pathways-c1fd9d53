@@ -129,19 +129,3 @@ function ContactPage() {
     </>
   );
 }
-
-
-
-
-
-function NextStep({ n, title, text }: { n: string; title: string; text: string }) {
-  return (
-    <li className="flex gap-5">
-      <div aria-hidden className="font-display text-[32px] leading-none text-[color:var(--gold)] md:text-[40px]">{n}</div>
-      <div>
-        <h3 className="font-display text-[18px] font-semibold text-white md:text-[20px]">{title}</h3>
-        <p className="mt-2 text-[14px] leading-[1.6] text-[color:var(--text-dim)] md:text-[15px]">{text}</p>
-      </div>
-    </li>
-  );
-}
