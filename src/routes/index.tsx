@@ -217,7 +217,7 @@ function Home() {
           }}
         />
         <Container className="relative">
-          <Eyebrow>Why sequence matters</Eyebrow>
+          <Eyebrow>OUR OBSERVATION - THE SEQUENCE MATTERS</Eyebrow>
           <blockquote className="mt-8 max-w-[900px] font-display text-[32px] font-semibold leading-[1.1] text-white md:text-[50px]">
             The individual has changed; the system has not. The system usually wins
             <span className="text-[color:var(--gold)]">.</span>
