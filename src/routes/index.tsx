@@ -287,7 +287,7 @@ function Home() {
               <div className="mt-8">
                 <BentoCta to="/solutions" hash="transition-leadership-advisory">
                   Learn more
-                </PrimaryDark>
+                </BentoCta>
               </div>
             </article>
 
@@ -302,7 +302,7 @@ function Home() {
               <div className="mt-8">
                 <BentoCta to="/solutions" hash="leadership-capability-development">
                   Learn more
-                </PrimaryDark>
+                </BentoCta>
               </div>
             </article>
 
@@ -317,7 +317,7 @@ function Home() {
               <div className="mt-8">
                 <BentoCta to="/solutions" hash="strategic-leadership-culture-transformation">
                   Learn more
-                </PrimaryDark>
+                </BentoCta>
               </div>
             </article>
 
@@ -333,7 +333,7 @@ function Home() {
               <div className="mt-8">
                 <BentoCta to="/solutions" hash="embedded-leadership-advisory-retainer">
                   Learn more
-                </PrimaryDark>
+                </BentoCta>
               </div>
             </article>
           </div>
