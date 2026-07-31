@@ -83,6 +83,16 @@ const SecondaryDark = ({ to, children }: { to: string; children: React.ReactNode
   </Link>
 );
 
+const BentoCta = ({ to, hash, children }: { to: string; hash?: string; children: React.ReactNode }) => (
+  <Link
+    to={to}
+    hash={hash}
+    className="inline-flex items-center gap-2 bg-[color:var(--vla-black)] px-6 py-[14px] text-[14px] font-medium text-white transition-colors duration-200 hover:text-[color:var(--gold)]"
+  >
+    {children} <span aria-hidden>↗</span>
+  </Link>
+);
+
 /* -------------------------------- Hero SVG ------------------------------ */
 
 function HeroObject() {
