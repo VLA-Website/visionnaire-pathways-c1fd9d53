@@ -24,32 +24,6 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
-type FormState = {
-  name: string;
-  email: string;
-  organization: string;
-  role: string;
-  navigating: string;
-  message: string;
-};
-
-const INITIAL: FormState = {
-  name: "",
-  email: "",
-  organization: "",
-  role: "",
-  navigating: "",
-  message: "",
-};
-
-const NAV_OPTIONS = [
-  "Ownership or structural change (M&A, integration)",
-  "Building leadership capability",
-  "Organization-wide culture transformation",
-  "Ongoing strategic advisory",
-  "Not sure yet",
-];
-
 function GridLines() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
@@ -69,32 +43,33 @@ function GridLines() {
 }
 
 function ContactPage() {
-  const [form, setForm] = useState<FormState>(INITIAL);
-  const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
-  const [submitted, setSubmitted] = useState(false);
+  useEffect(() => {
+    const SRC = "https://tally.so/widgets/embed.js";
+    const load = () => {
+      const w = window as unknown as { Tally?: { loadEmbeds: () => void } };
+      if (w.Tally) {
+        w.Tally.loadEmbeds();
+        return;
+      }
+      document
+        .querySelectorAll<HTMLIFrameElement>("iframe[data-tally-src]:not([src])")
+        .forEach((el) => {
+          el.src = el.dataset.tallySrc ?? "";
+        });
+    };
 
-  const setField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
-    setForm((f) => ({ ...f, [key]: value }));
-    setErrors((e) => ({ ...e, [key]: undefined }));
-  };
-
-  const validate = (): boolean => {
-    const next: Partial<Record<keyof FormState, string>> = {};
-    if (!form.name.trim()) next.name = "Please enter your full name.";
-    if (!form.email.trim()) next.email = "Please enter your work email.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-      next.email = "Please enter a valid email address.";
-    if (!form.organization.trim()) next.organization = "Please enter your organization.";
-    if (!form.navigating) next.navigating = "Please choose an option.";
-    setErrors(next);
-    return Object.keys(next).length === 0;
-  };
-
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!validate()) return;
-    setSubmitted(true);
-  };
+    const existing = document.querySelector<HTMLScriptElement>(`script[src="${SRC}"]`);
+    if (existing) {
+      load();
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = SRC;
+    script.async = true;
+    script.onload = load;
+    script.onerror = load;
+    document.body.appendChild(script);
+  }, []);
 
   return (
     <>
