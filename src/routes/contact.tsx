@@ -89,100 +89,23 @@ function ContactPage() {
 
       <section style={{ backgroundColor: "var(--charcoal)" }}>
         <div className="mx-auto max-w-[1240px] px-6 py-[72px] md:px-12 md:py-[130px]">
-          <div className="grid gap-16 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-0">
-            <div className="md:pr-16">
-              {submitted ? (
-                <div className="border p-8 md:p-12" style={{ borderColor: "var(--line-dark)" }} aria-live="polite">
-                  <div className="eyebrow text-[color:var(--gold)]">Received</div>
-                  <h2 className="font-display mt-6 text-white text-[28px] leading-[1.1] md:text-[40px]">
-                    Thank you. We'll be in touch shortly.
-                  </h2>
-                  <p className="mt-6 text-[17px] leading-[1.6] text-[color:var(--text-dim)]">
-                    We read every message personally and typically respond within two business days.
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={onSubmit} noValidate>
-                  <div className="grid gap-8 md:grid-cols-2">
-                    <Field label="Full name" id="name" required value={form.name} error={errors.name} onChange={(v) => setField("name", v)} />
-                    <Field label="Work email" id="email" type="email" required value={form.email} error={errors.email} onChange={(v) => setField("email", v)} />
-                    <Field label="Organization" id="organization" required value={form.organization} error={errors.organization} onChange={(v) => setField("organization", v)} />
-                    <Field label="Role / title" id="role" value={form.role} onChange={(v) => setField("role", v)} />
-                  </div>
-
-                  <div className="mt-8">
-                    <LabelRow htmlFor="navigating" required>What are you navigating?</LabelRow>
-                    <select
-                      id="navigating"
-                      required
-                      value={form.navigating}
-                      onChange={(e) => setField("navigating", e.target.value)}
-                      aria-invalid={!!errors.navigating}
-                      aria-describedby={errors.navigating ? "navigating-err" : undefined}
-                      className="mt-2 h-12 w-full appearance-none border bg-[color:var(--charcoal-raised)] px-4 text-[15px] text-white outline-none transition-colors focus:border-[color:var(--gold)]"
-                      style={{ borderColor: "var(--line-dark)", borderRadius: 0 }}
-                    >
-                      <option value="" disabled>Select an option</option>
-                      {NAV_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt}>{opt}</option>
-                      ))}
-                    </select>
-                    <FieldError id="navigating-err" message={errors.navigating} />
-                  </div>
-
-                  <div className="mt-8">
-                    <LabelRow htmlFor="message">Anything you'd like us to know</LabelRow>
-                    <textarea
-                      id="message"
-                      rows={5}
-                      value={form.message}
-                      onChange={(e) => setField("message", e.target.value)}
-                      className="mt-2 w-full border bg-[color:var(--charcoal-raised)] p-4 text-[15px] leading-[1.6] text-white outline-none transition-colors focus:border-[color:var(--gold)]"
-                      style={{ borderColor: "var(--line-dark)", borderRadius: 0 }}
-                    />
-                  </div>
-
-                  <div className="mt-10">
-                    <button
-                      type="submit"
-                      className="inline-flex items-center gap-2 bg-white px-7 py-[14px] text-[14px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--gold)]"
-                      style={{ borderRadius: 0 }}
-                    >
-                      Book a discovery call <span aria-hidden>↗</span>
-                    </button>
-                  </div>
-                </form>
-              )}
+          <div className="mx-auto w-full max-w-[720px]">
+            <div className="eyebrow text-[color:var(--gold)]">Send a message</div>
+            <h2 className="font-display mt-6 text-white text-[28px] leading-[1.1] md:text-[40px]">
+              Tell us what you are navigating.
+            </h2>
+            <div className="mt-10">
+              <iframe
+                data-tally-src="https://tally.so/embed/yPRAap?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+                loading="lazy"
+                width="100%"
+                height={1228}
+                frameBorder={0}
+                marginHeight={0}
+                marginWidth={0}
+                title="Contact Form"
+              />
             </div>
-
-            <aside className="md:border-l md:pl-16" style={{ borderColor: "var(--line-dark)" }}>
-              <div className="eyebrow text-[color:var(--gold)]">Reach us directly</div>
-              <ul className="mt-6">
-                <ContactRow label="Email" value="info@thevisionnaires.org" href="mailto:info@thevisionnaires.org" />
-                <ContactRow label="Phone / WhatsApp" value="+234 907 706 5722" href="https://wa.me/2349077065722" />
-                <ContactRow label="LinkedIn" value="/company/visionnairela" href="https://www.linkedin.com/company/visionnairela" />
-                <ContactRow label="Instagram" value="@visionnaire.la" href="https://instagram.com/visionnaire.la" />
-              </ul>
-
-              <div className="my-12 h-px w-full" style={{ backgroundColor: "var(--line-dark)" }} />
-
-              <div className="eyebrow text-[color:var(--gold)]">What happens next</div>
-              <ol className="mt-8 space-y-8">
-                <NextStep n="01" title="Discovery" text="A structured conversation to understand your context: where your leaders are, where they need to be, and what has or hasn't worked before." />
-                <NextStep n="02" title="Proposal & design" text="If there's a fit, a proposal outlining the recommended engagement: format, outcomes, and investment." />
-                <NextStep n="03" title="Honest answer" text="If we're not the right partner, we'll say so, and point you toward who is." />
-              </ol>
-
-              <div className="mt-12">
-                <a
-                  href="#booking"
-                  className="inline-flex items-center gap-2 border border-white/70 px-6 py-[12px] text-[14px] font-semibold text-white transition-colors duration-200 hover:border-[color:var(--gold)] hover:text-[color:var(--gold)]"
-                  style={{ borderRadius: 0 }}
-                >
-                  Or book a time directly <span aria-hidden>↗</span>
-                </a>
-              </div>
-            </aside>
           </div>
         </div>
       </section>
@@ -207,61 +130,9 @@ function ContactPage() {
   );
 }
 
-function LabelRow({ htmlFor, required, children }: { htmlFor: string; required?: boolean; children: ReactNode }) {
-  return (
-    <label htmlFor={htmlFor} className="block text-[13px] text-[color:var(--text-dim)]">
-      {children}
-      {required ? <span className="ml-1 text-[color:var(--gold)]" aria-hidden>*</span> : null}
-    </label>
-  );
-}
 
-function FieldError({ id, message }: { id?: string; message?: string }) {
-  if (!message) return null;
-  return (
-    <p id={id} role="alert" className="mt-2 text-[12px] text-[color:var(--text-faint)]">
-      {message}
-    </p>
-  );
-}
 
-function Field({
-  label, id, type = "text", required, value, error, onChange,
-}: {
-  label: string; id: string; type?: string; required?: boolean; value: string; error?: string; onChange: (v: string) => void;
-}) {
-  return (
-    <div>
-      <LabelRow htmlFor={id} required={required}>{label}</LabelRow>
-      <input
-        id={id}
-        type={type}
-        required={required}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        aria-invalid={!!error}
-        aria-describedby={error ? `${id}-err` : undefined}
-        className="mt-2 h-12 w-full border bg-[color:var(--charcoal-raised)] px-4 text-[15px] text-white outline-none transition-colors focus:border-[color:var(--gold)]"
-        style={{ borderColor: "var(--line-dark)", borderRadius: 0 }}
-      />
-      <FieldError id={`${id}-err`} message={error} />
-    </div>
-  );
-}
 
-function ContactRow({ label, value, href }: { label: string; value: string; href: string }) {
-  return (
-    <li
-      className="flex flex-col gap-1 border-t py-5 md:flex-row md:items-baseline md:justify-between md:gap-8"
-      style={{ borderColor: "var(--line-dark)" }}
-    >
-      <span className="text-[12px] uppercase tracking-[0.14em] text-[color:var(--text-faint)]">{label}</span>
-      <a href={href} className="text-[15px] text-white transition-colors hover:text-[color:var(--gold)] hover:underline underline-offset-4">
-        {value}
-      </a>
-    </li>
-  );
-}
 
 function NextStep({ n, title, text }: { n: string; title: string; text: string }) {
   return (
