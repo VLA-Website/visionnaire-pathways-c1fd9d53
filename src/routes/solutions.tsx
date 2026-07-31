@@ -220,25 +220,23 @@ function Solutions() {
               <OfferingHeader n="01" title="Transition Leadership Advisory" />
               <div className="mt-10 max-w-[640px] space-y-6">
                 <Paragraph>
-                  Leadership advisory delivered during periods of ownership or structural change:
-                  acquisitions, mergers, and post-acquisition integration. When a deal closes, a
-                  leadership instability window opens, bringing uncertain reporting lines, at-risk
-                  key talent, culture clashes between merging entities, and pressure to prove value
-                  quickly. This engagement is built to close that window.
-                </Paragraph>
-                <Paragraph>
-                  We are direct about the research: executive turnover in acquired firms runs at
-                  two to three times normal rates, and stays elevated for years rather than months.
-                  The alternative is a promise the evidence does not support.
+                  Advisory for the leadership dimension of an ownership or structural transition:
+                  acquisitions, mergers, and post-acquisition integration. We meet you wherever you
+                  are on the deal. Before it closes, that means leadership due diligence: an
+                  objective read of whether a target&rsquo;s leadership team can deliver the
+                  investment thesis. After it closes, it means counsel through the transition, when
+                  reporting lines are uncertain, key talent is at risk, and there is pressure to
+                  prove value quickly.
                 </Paragraph>
               </div>
 
               <SubHead>What we commit to</SubHead>
               <HairlineList
                 items={[
-                  "Clarity on roles, reporting lines, and decision rights.",
+                  "A leadership due diligence read of whether the team can deliver the thesis, before you commit capital.",
+                  "Clarity on leadership roles, reporting lines, and decision rights through the transition.",
                   "A documented leadership retention risk map.",
-                  "A transition plan the board or operating partner can point to as part of the integration agenda.",
+                  "A bespoke, prioritised transition plan the board or operating partner can point to as part of the integration agenda.",
                 ]}
               />
 
@@ -249,8 +247,8 @@ function Solutions() {
               </p>
 
               <WhoItsFor>
-                Private equity operating partners; CEOs and integration committees; boards
-                navigating leadership continuity during ownership transitions.
+                Private equity deal teams and operating partners; CEOs and integration committees;
+                boards navigating leadership continuity during ownership transitions.
               </WhoItsFor>
             </div>
             <div className="md:col-span-5">
