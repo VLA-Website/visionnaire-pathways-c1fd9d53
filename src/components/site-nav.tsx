@@ -14,7 +14,6 @@ const links = [
 const mobileLinks = [
   { to: "/about", label: "About" },
   { to: "/solutions", label: "Solutions", expandable: true },
-  { to: "/about", hash: "team", label: "Team" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
