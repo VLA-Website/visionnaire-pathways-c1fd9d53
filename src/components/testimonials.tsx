@@ -79,7 +79,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
         </div>
         <div className="flex items-center gap-2 text-[14px] text-[color:var(--text-dim)]">
           <span className="text-[color:var(--gold)]">★★★★★</span>
-          <span>Client satisfaction is 5 stars</span>
+          <span>Client satisfaction</span>
         </div>
       </div>
     </div>
