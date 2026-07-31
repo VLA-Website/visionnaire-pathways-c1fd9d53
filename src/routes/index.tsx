@@ -274,13 +274,11 @@ function Home() {
                 Steadying the leadership team through acquisitions, mergers, and post-deal
                 integration, when the instability window opens.
               </p>
-              <Link
-                to="/solutions"
-                hash="transition-leadership-advisory"
-                className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
-              >
-                Learn more →
-              </Link>
+              <div className="mt-8">
+                <PrimaryDark to="/solutions" hash="transition-leadership-advisory">
+                  Learn more
+                </PrimaryDark>
+              </div>
             </article>
 
             {/* Gold accent tile — gold on hover only */}
@@ -291,13 +289,11 @@ function Home() {
               <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)] group-hover:text-[color:var(--charcoal)]">
                 Anchored by the Visionnaire Leadership Immersion.
               </p>
-              <Link
-                to="/solutions"
-                hash="leadership-capability-development"
-                className="mt-8 inline-flex items-center gap-2 text-[13px] font-medium text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
-              >
-                Learn more →
-              </Link>
+              <div className="mt-8">
+                <PrimaryDark to="/solutions" hash="leadership-capability-development">
+                  Learn more
+                </PrimaryDark>
+              </div>
             </article>
 
             {/* Small tile */}
@@ -308,13 +304,11 @@ function Home() {
               <p className="mt-4 text-[15px] leading-[1.7] text-[color:var(--text-dim)] group-hover:text-[color:var(--charcoal)]">
                 Organization-wide change, run as one governed, measured mandate.
               </p>
-              <Link
-                to="/solutions"
-                hash="strategic-leadership-culture-transformation"
-                className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
-              >
-                Learn more →
-              </Link>
+              <div className="mt-8">
+                <PrimaryDark to="/solutions" hash="strategic-leadership-culture-transformation">
+                  Learn more
+                </PrimaryDark>
+              </div>
             </article>
 
             {/* Wide bottom tile spanning full width */}
@@ -326,13 +320,11 @@ function Home() {
                 A standing strategic partner to a CEO, CHRO, or board — counsel close enough to be
                 useful the moment a decision surfaces.
               </p>
-              <Link
-                to="/solutions"
-                hash="embedded-leadership-advisory-retainer"
-                className="mt-8 inline-flex items-center gap-2 text-[13px] text-[color:var(--gold)] group-hover:text-[color:var(--charcoal)] hover:underline"
-              >
-                Learn more →
-              </Link>
+              <div className="mt-8">
+                <PrimaryDark to="/solutions" hash="embedded-leadership-advisory-retainer">
+                  Learn more
+                </PrimaryDark>
+              </div>
             </article>
           </div>
         </Container>
@@ -462,7 +454,7 @@ function Home() {
         </div>
         <Container className="relative">
           <h2 className="max-w-[1000px] font-display text-[38px] leading-[1.0] text-white md:text-[72px]">
-            Start with a conversation, not a pitch.
+            Start with a conversation.
           </h2>
           <p className="mt-8 max-w-[640px] text-[17px] leading-[1.6] text-[color:var(--text-dim)] md:text-[19px]">
             Every engagement begins with a diagnostic conversation. Tell us the leadership challenge
