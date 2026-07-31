@@ -56,9 +56,18 @@ const Eyebrow = ({
   </div>
 );
 
-const PrimaryDark = ({ to, children }: { to: string; children: React.ReactNode }) => (
+const PrimaryDark = ({
+  to,
+  hash,
+  children,
+}: {
+  to: string;
+  hash?: string;
+  children: React.ReactNode;
+}) => (
   <Link
     to={to}
+    hash={hash}
     className="inline-flex items-center gap-2 bg-white px-6 py-[14px] text-[14px] font-medium text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--gold)]"
   >
     {children} <span aria-hidden>↗</span>
