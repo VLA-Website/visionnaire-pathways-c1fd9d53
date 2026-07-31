@@ -285,7 +285,7 @@ function Home() {
                 integration, when the instability window opens.
               </p>
               <div className="mt-8">
-                <PrimaryDark to="/solutions" hash="transition-leadership-advisory">
+                <BentoCta to="/solutions" hash="transition-leadership-advisory">
                   Learn more
                 </PrimaryDark>
               </div>
@@ -300,7 +300,7 @@ function Home() {
                 Anchored by the Visionnaire Leadership Immersion.
               </p>
               <div className="mt-8">
-                <PrimaryDark to="/solutions" hash="leadership-capability-development">
+                <BentoCta to="/solutions" hash="leadership-capability-development">
                   Learn more
                 </PrimaryDark>
               </div>
@@ -315,7 +315,7 @@ function Home() {
                 Organization-wide change, run as one governed, measured mandate.
               </p>
               <div className="mt-8">
-                <PrimaryDark to="/solutions" hash="strategic-leadership-culture-transformation">
+                <BentoCta to="/solutions" hash="strategic-leadership-culture-transformation">
                   Learn more
                 </PrimaryDark>
               </div>
@@ -331,7 +331,7 @@ function Home() {
                 useful the moment a decision surfaces.
               </p>
               <div className="mt-8">
-                <PrimaryDark to="/solutions" hash="embedded-leadership-advisory-retainer">
+                <BentoCta to="/solutions" hash="embedded-leadership-advisory-retainer">
                   Learn more
                 </PrimaryDark>
               </div>
