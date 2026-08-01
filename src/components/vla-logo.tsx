@@ -1,10 +1,10 @@
-import logoAlt from "../assets/vla-logo-alt.png.asset.json";
+const logoAlt = "/img/vla-logo-alt.png";
 
 /** Alternate horizontal VLA logo (full-colour artwork). */
 export function VlaLogo({ className = "" }: { className?: string }) {
   return (
     <img
-      src={logoAlt.url}
+      src={logoAlt}
       alt="Visionnaire Leadership Academy"
       width={1920}
       height={673}

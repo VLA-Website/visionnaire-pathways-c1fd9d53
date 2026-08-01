@@ -1,15 +1,15 @@
-import skld from "@/assets/clients/skld.png.asset.json";
-import l2n from "@/assets/clients/l2n.png.asset.json";
-import devin from "@/assets/clients/devin.png.asset.json";
-import bli from "@/assets/clients/bli.png.asset.json";
-import verrify from "@/assets/clients/verrify.png.asset.json";
+const skld = "/img/clients/skld.png";
+const l2n = "/img/clients/l2n.png";
+const devin = "/img/clients/devin.png";
+const bli = "/img/clients/bli.png";
+const verrify = "/img/clients/verrify.png";
 
 const LOGOS = [
-  { src: skld.url, alt: "SKLD" },
-  { src: l2n.url, alt: "L2N" },
-  { src: devin.url, alt: "Devin" },
-  { src: bli.url, alt: "BLI" },
-  { src: verrify.url, alt: "Verrify" },
+  { src: skld, alt: "SKLD" },
+  { src: l2n, alt: "L2N" },
+  { src: devin, alt: "Devin" },
+  { src: bli, alt: "BLI" },
+  { src: verrify, alt: "Verrify" },
 ];
 
 export function LogoMarquee() {
