@@ -3,14 +3,14 @@ import { Link } from "@tanstack/react-router";
 import { Building2, Users, TrendingUp, Landmark, Eye, Target } from "lucide-react";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import { LogoMarquee } from "@/components/logo-marquee";
-const buildingBg = "/img/vla-building-dark.png";
-const israelImg = "/img/team/israel.jpg";
-const oghenemaeroImg = "/img/team/oghenemaero.jpg";
-const oluwatobiImg = "/img/team/oluwatobi.jpg";
-const davidImg = "/img/team/david.jpg";
-const fifeImg = "/img/team/fife.jpg";
-const emmanuelImg = "/img/team/emmanuel.jpg";
-const favourImg = "/img/team/favour.jpg";
+const buildingBg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618639/vla/vla-building-dark.png";
+const israelImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618635/vla/team/israel.jpg";
+const oghenemaeroImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618636/vla/team/oghenemaero.jpg";
+const oluwatobiImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618637/vla/team/oluwatobi.jpg";
+const davidImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618631/vla/team/david.jpg";
+const fifeImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618634/vla/team/fife.jpg";
+const emmanuelImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618632/vla/team/emmanuel.jpg";
+const favourImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618633/vla/team/favour.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({

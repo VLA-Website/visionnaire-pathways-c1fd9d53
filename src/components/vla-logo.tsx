@@ -1,4 +1,4 @@
-const logoAlt = "/img/vla-logo-alt.png";
+const logoAlt = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618639/vla/vla-logo-alt.png";
 
 /** Alternate horizontal VLA logo (full-colour artwork). */
 export function VlaLogo({ className = "" }: { className?: string }) {
