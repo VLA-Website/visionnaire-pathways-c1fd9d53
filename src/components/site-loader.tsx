@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-const submark = "/img/vla-submark.png";
+const submark = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618644/vla/vla-submark.png";
 
 export function SiteLoader() {
   const [done, setDone] = useState(false);

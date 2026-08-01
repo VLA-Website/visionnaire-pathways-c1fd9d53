@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
-const statementBg = "/img/statement-bg.jpg";
-const heroBg = "/img/hero-bg.jpg";
-const transitionImg = "/img/offerings/transition.jpg";
+const statementBg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618630/vla/statement-bg.jpg";
+const heroBg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618625/vla/hero-bg.jpg";
+const transitionImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618629/vla/offerings/transition.jpg";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import { LogoMarquee } from "@/components/logo-marquee";
 import { Testimonials } from "@/components/testimonials";
