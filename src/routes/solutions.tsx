@@ -1,9 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GoldSection, GoldEyebrow, NumberedRow } from "@/components/gold-section";
-const transitionImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618629/vla/offerings/transition.jpg";
-const developmentImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618626/vla/offerings/development.jpg";
-const strategyImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618628/vla/offerings/strategy.jpg";
-const embeddedImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618627/vla/offerings/embedded.jpg";
+import { assets } from "@/lib/assets";
 
 export const Route = createFileRoute("/solutions")({
   head: () => ({
@@ -252,7 +249,7 @@ function Solutions() {
               </WhoItsFor>
             </div>
             <div className="md:col-span-5">
-              <OfferingImage src={transitionImg} alt="Transition Leadership Advisory" />
+              <OfferingImage src={assets.solutions.transition} alt="Transition Leadership Advisory" />
             </div>
           </div>
         </Container>
@@ -266,7 +263,7 @@ function Solutions() {
         <Container>
           <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-16">
             <div className="order-2 md:order-1 md:col-span-5">
-              <OfferingImage src={developmentImg} alt="Leadership Capability Development" />
+              <OfferingImage src={assets.solutions.development} alt="Leadership Capability Development" />
             </div>
             <div className="order-1 md:order-2 md:col-span-7">
               <OfferingHeader n="02" title="Leadership Capability Development" />
@@ -368,7 +365,7 @@ function Solutions() {
               </WhoItsFor>
             </div>
             <div className="md:col-span-5">
-              <OfferingImage src={strategyImg} alt="Strategic Leadership & Culture Transformation" />
+              <OfferingImage src={assets.solutions.strategy} alt="Strategic Leadership & Culture Transformation" />
             </div>
           </div>
         </Container>
@@ -382,7 +379,7 @@ function Solutions() {
         <Container>
           <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-16">
             <div className="order-2 md:order-1 md:col-span-5">
-              <OfferingImage src={embeddedImg} alt="Embedded Leadership Advisory Retainer" />
+              <OfferingImage src={assets.solutions.embedded} alt="Embedded Leadership Advisory Retainer" />
             </div>
             <div className="order-1 md:order-2 md:col-span-7">
               <OfferingHeader n="04" title="Embedded Leadership Advisory Retainer" />

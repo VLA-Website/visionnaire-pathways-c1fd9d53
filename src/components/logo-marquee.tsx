@@ -1,15 +1,11 @@
-const skld = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618624/vla/clients/skld.png";
-const l2n = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618623/vla/clients/l2n.png";
-const devin = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618622/vla/clients/devin.png";
-const bli = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618621/vla/clients/bli.png";
-const verrify = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618624/vla/clients/verrify.png";
+import { assets } from "@/lib/assets";
 
 const LOGOS = [
-  { src: skld, alt: "SKLD" },
-  { src: l2n, alt: "L2N" },
-  { src: devin, alt: "Devin" },
-  { src: bli, alt: "BLI" },
-  { src: verrify, alt: "Verrify" },
+  { src: assets.clients.skld, alt: "SKLD" },
+  { src: assets.clients.l2n, alt: "L2N" },
+  { src: assets.clients.devin, alt: "Devin" },
+  { src: assets.clients.bli, alt: "BLI" },
+  { src: assets.clients.verrify, alt: "Verrify" },
 ];
 
 export function LogoMarquee() {

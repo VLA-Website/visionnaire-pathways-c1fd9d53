@@ -1,13 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
-const statementBg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618630/vla/statement-bg.jpg";
-const heroBg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618625/vla/hero-bg.jpg";
-const transitionImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618629/vla/offerings/transition.jpg";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import { LogoMarquee } from "@/components/logo-marquee";
 import { Testimonials } from "@/components/testimonials";
 import { IndustryMarquee } from "@/components/industry-marquee";
+import { assets } from "@/lib/assets";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -148,7 +146,7 @@ function Home() {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-cover bg-center grayscale opacity-10"
-          style={{ backgroundImage: `url(${heroBg})` }}
+          style={{ backgroundImage: `url(${assets.home.hero})` }}
         />
         {/* vertical grid lines */}
         <div className="pointer-events-none absolute inset-0">
@@ -224,7 +222,7 @@ function Home() {
           aria-hidden
           className="absolute inset-0 bg-cover bg-center grayscale opacity-45"
           style={{
-            backgroundImage: `url(${statementBg})`,
+            backgroundImage: `url(${assets.home.statement})`,
           }}
         />
         {/* Left-side blur + darken for text contrast */}
@@ -272,7 +270,7 @@ function Home() {
             <article className="group border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 transition-colors duration-200 hover:bg-[color:var(--gold)] hover:text-[color:var(--charcoal)] md:col-span-3 md:row-span-2">
               <div className="relative mb-6 aspect-[4/5] w-full overflow-hidden border border-[color:var(--line-dark)] bg-[color:var(--charcoal-deep)]">
                 <img
-                  src={transitionImg}
+                  src={assets.solutions.transition}
                   alt="Transition Leadership Advisory"
                   loading="lazy"
                   className="h-full w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.02]"

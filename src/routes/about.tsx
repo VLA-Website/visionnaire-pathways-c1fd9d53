@@ -3,14 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Building2, Users, TrendingUp, Landmark, Eye, Target } from "lucide-react";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import { LogoMarquee } from "@/components/logo-marquee";
-const buildingBg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618639/vla/vla-building-dark.png";
-const israelImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618635/vla/team/israel.jpg";
-const oghenemaeroImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618636/vla/team/oghenemaero.jpg";
-const oluwatobiImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618637/vla/team/oluwatobi.jpg";
-const davidImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618631/vla/team/david.jpg";
-const fifeImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618634/vla/team/fife.jpg";
-const emmanuelImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618632/vla/team/emmanuel.jpg";
-const favourImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618633/vla/team/favour.jpg";
+import { assets } from "@/lib/assets";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -89,16 +82,16 @@ function About() {
 type Person = { name: string; role: string; image: string };
 
 const PRINCIPALS: Person[] = [
-  { name: "Israel Adeloye", role: "President", image: israelImg },
-  { name: "Maero Oghale", role: "Vice-President", image: oghenemaeroImg },
+  { name: "Israel Adeloye", role: "President", image: assets.team.israel },
+  { name: "Maero Oghale", role: "Vice-President", image: assets.team.oghenemaero },
 ];
 
 const TEAM: Person[] = [
-  { name: "Oluwatobi Ayodeji", role: "Principal Consultant", image: oluwatobiImg },
-  { name: "David Bala", role: "Business Development & Communications", image: davidImg },
-  { name: "Fife Oluwabunmi", role: "Chief Operating Officer", image: fifeImg },
-  { name: "Emmanuel Jamaica", role: "Research & Measurement Lead", image: emmanuelImg },
-  { name: "Favour Waziri", role: "Foundation Manager", image: favourImg },
+  { name: "Oluwatobi Ayodeji", role: "Principal Consultant", image: assets.team.oluwatobi },
+  { name: "David Bala", role: "Business Development & Communications", image: assets.team.david },
+  { name: "Fife Oluwabunmi", role: "Chief Operating Officer", image: assets.team.fife },
+  { name: "Emmanuel Jamaica", role: "Research & Measurement Lead", image: assets.team.emmanuel },
+  { name: "Favour Waziri", role: "Foundation Manager", image: assets.team.favour },
 ];
 
 function Headshot({ name, src }: { name: string; src: string }) {
@@ -168,7 +161,7 @@ function AboutBody() {
       {/* 1. HERO */}
       <section className="relative flex min-h-[70vh] items-center overflow-hidden bg-[color:var(--vla-black)] py-[96px] md:min-h-[78vh] md:py-[160px]">
         <img
-          src={buildingBg}
+          src={assets.about.building}
           alt=""
           aria-hidden
           loading="eager"
