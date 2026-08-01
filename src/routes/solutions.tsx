@@ -1,9 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GoldSection, GoldEyebrow, NumberedRow } from "@/components/gold-section";
-const transitionImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618629/vla/offerings/transition.jpg";
-const developmentImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618626/vla/offerings/development.jpg";
-const strategyImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618628/vla/offerings/strategy.jpg";
-const embeddedImg = "https://res.cloudinary.com/dvgk3fko3/image/upload/f_auto,q_auto/v1785618627/vla/offerings/embedded.jpg";
+import { assets } from "@/lib/assets";
 
 export const Route = createFileRoute("/solutions")({
   head: () => ({
