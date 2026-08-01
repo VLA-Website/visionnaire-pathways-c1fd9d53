@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GoldSection, GoldEyebrow, NumberedRow } from "@/components/gold-section";
-import transitionImg from "@/assets/offerings/transition.jpg.asset.json";
-import developmentImg from "@/assets/offerings/development.jpg.asset.json";
-import strategyImg from "@/assets/offerings/strategy.jpg.asset.json";
-import embeddedImg from "@/assets/offerings/embedded.jpg.asset.json";
+const transitionImg = "/img/offerings/transition.jpg";
+const developmentImg = "/img/offerings/development.jpg";
+const strategyImg = "/img/offerings/strategy.jpg";
+const embeddedImg = "/img/offerings/embedded.jpg";
 
 export const Route = createFileRoute("/solutions")({
   head: () => ({
@@ -252,7 +252,7 @@ function Solutions() {
               </WhoItsFor>
             </div>
             <div className="md:col-span-5">
-              <OfferingImage src={transitionImg.url} alt="Transition Leadership Advisory" />
+              <OfferingImage src={transitionImg} alt="Transition Leadership Advisory" />
             </div>
           </div>
         </Container>
@@ -266,7 +266,7 @@ function Solutions() {
         <Container>
           <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-16">
             <div className="order-2 md:order-1 md:col-span-5">
-              <OfferingImage src={developmentImg.url} alt="Leadership Capability Development" />
+              <OfferingImage src={developmentImg} alt="Leadership Capability Development" />
             </div>
             <div className="order-1 md:order-2 md:col-span-7">
               <OfferingHeader n="02" title="Leadership Capability Development" />
@@ -368,7 +368,7 @@ function Solutions() {
               </WhoItsFor>
             </div>
             <div className="md:col-span-5">
-              <OfferingImage src={strategyImg.url} alt="Strategic Leadership & Culture Transformation" />
+              <OfferingImage src={strategyImg} alt="Strategic Leadership & Culture Transformation" />
             </div>
           </div>
         </Container>
@@ -382,7 +382,7 @@ function Solutions() {
         <Container>
           <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-16">
             <div className="order-2 md:order-1 md:col-span-5">
-              <OfferingImage src={embeddedImg.url} alt="Embedded Leadership Advisory Retainer" />
+              <OfferingImage src={embeddedImg} alt="Embedded Leadership Advisory Retainer" />
             </div>
             <div className="order-1 md:order-2 md:col-span-7">
               <OfferingHeader n="04" title="Embedded Leadership Advisory Retainer" />

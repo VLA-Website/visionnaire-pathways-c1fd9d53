@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
-import statementBg from "@/assets/statement-bg.jpg.asset.json";
-import heroBg from "@/assets/hero-bg.jpg.asset.json";
-import transitionImg from "@/assets/offerings/transition.jpg.asset.json";
+const statementBg = "/img/statement-bg.jpg";
+const heroBg = "/img/hero-bg.jpg";
+const transitionImg = "/img/offerings/transition.jpg";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import { LogoMarquee } from "@/components/logo-marquee";
 import { Testimonials } from "@/components/testimonials";
@@ -148,7 +148,7 @@ function Home() {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-cover bg-center grayscale opacity-10"
-          style={{ backgroundImage: `url(${heroBg.url})` }}
+          style={{ backgroundImage: `url(${heroBg})` }}
         />
         {/* vertical grid lines */}
         <div className="pointer-events-none absolute inset-0">
@@ -224,7 +224,7 @@ function Home() {
           aria-hidden
           className="absolute inset-0 bg-cover bg-center grayscale opacity-45"
           style={{
-            backgroundImage: `url(${statementBg.url})`,
+            backgroundImage: `url(${statementBg})`,
           }}
         />
         {/* Left-side blur + darken for text contrast */}
@@ -272,7 +272,7 @@ function Home() {
             <article className="group border border-[color:var(--line-dark)] bg-[color:var(--charcoal-raised)] p-8 transition-colors duration-200 hover:bg-[color:var(--gold)] hover:text-[color:var(--charcoal)] md:col-span-3 md:row-span-2">
               <div className="relative mb-6 aspect-[4/5] w-full overflow-hidden border border-[color:var(--line-dark)] bg-[color:var(--charcoal-deep)]">
                 <img
-                  src={transitionImg.url}
+                  src={transitionImg}
                   alt="Transition Leadership Advisory"
                   loading="lazy"
                   className="h-full w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.02]"

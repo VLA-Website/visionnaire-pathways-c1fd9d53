@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import submark from "@/assets/vla-submark.png.asset.json";
+const submark = "/img/vla-submark.png";
 
 export function SiteLoader() {
   const [done, setDone] = useState(false);
@@ -29,7 +29,7 @@ export function SiteLoader() {
     >
       <div className="flex flex-col items-center">
         <img
-          src={submark.url}
+          src={submark}
           alt="Visionnaire Leadership Academy"
           className="h-16 w-auto object-contain md:h-20"
         />

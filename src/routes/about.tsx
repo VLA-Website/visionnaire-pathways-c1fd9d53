@@ -3,14 +3,14 @@ import { Link } from "@tanstack/react-router";
 import { Building2, Users, TrendingUp, Landmark, Eye, Target } from "lucide-react";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import { LogoMarquee } from "@/components/logo-marquee";
-import buildingBg from "@/assets/vla-building-dark.png.asset.json";
-import israelImg from "@/assets/team/israel.jpg.asset.json";
-import oghenemaeroImg from "@/assets/team/oghenemaero.jpg.asset.json";
-import oluwatobiImg from "@/assets/team/oluwatobi.jpg.asset.json";
-import davidImg from "@/assets/team/david.jpg.asset.json";
-import fifeImg from "@/assets/team/fife.jpg.asset.json";
-import emmanuelImg from "@/assets/team/emmanuel.jpg.asset.json";
-import favourImg from "@/assets/team/favour.jpg.asset.json";
+const buildingBg = "/img/vla-building-dark.png";
+const israelImg = "/img/team/israel.jpg";
+const oghenemaeroImg = "/img/team/oghenemaero.jpg";
+const oluwatobiImg = "/img/team/oluwatobi.jpg";
+const davidImg = "/img/team/david.jpg";
+const fifeImg = "/img/team/fife.jpg";
+const emmanuelImg = "/img/team/emmanuel.jpg";
+const favourImg = "/img/team/favour.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -89,16 +89,16 @@ function About() {
 type Person = { name: string; role: string; image: string };
 
 const PRINCIPALS: Person[] = [
-  { name: "Israel Adeloye", role: "President", image: israelImg.url },
-  { name: "Maero Oghale", role: "Vice-President", image: oghenemaeroImg.url },
+  { name: "Israel Adeloye", role: "President", image: israelImg },
+  { name: "Maero Oghale", role: "Vice-President", image: oghenemaeroImg },
 ];
 
 const TEAM: Person[] = [
-  { name: "Oluwatobi Ayodeji", role: "Principal Consultant", image: oluwatobiImg.url },
-  { name: "David Bala", role: "Business Development & Communications", image: davidImg.url },
-  { name: "Fife Oluwabunmi", role: "Chief Operating Officer", image: fifeImg.url },
-  { name: "Emmanuel Jamaica", role: "Research & Measurement Lead", image: emmanuelImg.url },
-  { name: "Favour Waziri", role: "Foundation Manager", image: favourImg.url },
+  { name: "Oluwatobi Ayodeji", role: "Principal Consultant", image: oluwatobiImg },
+  { name: "David Bala", role: "Business Development & Communications", image: davidImg },
+  { name: "Fife Oluwabunmi", role: "Chief Operating Officer", image: fifeImg },
+  { name: "Emmanuel Jamaica", role: "Research & Measurement Lead", image: emmanuelImg },
+  { name: "Favour Waziri", role: "Foundation Manager", image: favourImg },
 ];
 
 function Headshot({ name, src }: { name: string; src: string }) {
@@ -168,7 +168,7 @@ function AboutBody() {
       {/* 1. HERO */}
       <section className="relative flex min-h-[70vh] items-center overflow-hidden bg-[color:var(--vla-black)] py-[96px] md:min-h-[78vh] md:py-[160px]">
         <img
-          src={buildingBg.url}
+          src={buildingBg}
           alt=""
           aria-hidden
           loading="eager"
