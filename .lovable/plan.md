@@ -1,38 +1,19 @@
-Plan: Rename Offerings → Solutions and add testimonial satisfaction line
+# Add ACTD accreditation (quiet proof of rigour)
 
-Goal
-1. Replace every user-facing "Offerings" label with "Solutions" (page, nav, footer, links, hero).
-2. Change the route URL from `/offerings` to `/solutions`.
-3. Add "Client satisfaction is 5 stars" at the bottom of the testimonial section.
+No redesign: same fonts, colours, spacing and animation style. No badge in the nav bar, pop-ups or a top banner.
 
-Scope of changes
+## Logo
+- Upload the attached ACTD logo to Cloudinary (`vla/actd.png`), the same place as the other site images, and add it to the shared image list.
+- One small reusable `ActdMark` piece: logo plus a muted label. Alt text everywhere: "ACTD accreditation badge". The logo is shown slightly muted (lower opacity, partly greyscale) so it reads as quiet proof.
 
-A. Route rename
-- Rename `src/routes/offerings.tsx` → `src/routes/solutions.tsx`.
-- Update `createFileRoute("/offerings")` to `createFileRoute("/solutions")`.
-- Update page `<title>`, `description`, `og:title`, and `og:description` to use "Solutions".
-- Update the hero eyebrow from "Offerings" to "Solutions" and the H1 from "Four ways we work" to "Our Solutions".
-- Update internal constant/variable names (`OFFERINGS` → `SOLUTIONS`, `Offerings` → `Solutions`) for consistency.
-- `src/routeTree.gen.ts` is auto-generated; do not edit it manually. The TanStack Router plugin will regenerate it on the next dev/build run.
+## Placements
+1. **Home hero**: under "1,000+ Leaders built", one muted line with a ~20px logo and "ACTD-accredited firm".
+2. **Trust strip (home)**: a slim centred row directly above the "Trusted by" marquee: logo plus "Accredited by the American Council of Training and Development". Greyscale/muted, with a subtle fade-in when it scrolls into view. On mobile, the text stacks under the logo. The marquee itself stays unchanged.
+3. **Methodology**: the "Rigour and accountability" item (on Home and About) gets the sentence: "Visionnaire Leadership Academy is an ACTD-accredited firm, held to international standards for training and development."
+4. **Solutions page header**: one small line under the headline area with the logo and "ACTD-accredited firm". No badges on the individual offering cards.
+5. **About page**: a short "Credentials & recognition" block placed next to the Trusted by strip. It has the logo, a heading and this text: "Visionnaire Leadership Academy is accredited at firm level by the American Council of Training and Development (ACTD). The accreditation holds our programmes to international standards for design, delivery and evaluation."
+6. **Footer**: a small logo with "Accredited by ACTD" above the copyright line.
 
-B. Navigation & footer
-- `src/components/site-nav.tsx`: change desktop link label, mobile link label, and mobile accordion label to "Solutions". Rename internal state variables (`offeringsOpen` → `solutionsOpen`, etc.) and sub-link array (`offeringSubLinks` → `solutionSubLinks`) so the code stays readable. Keep the same four sub-link anchors.
-- `src/components/site-footer.tsx`: change footer link label from "Offerings" to "Solutions".
-
-C. Homepage updates
-- `src/routes/index.tsx`:
-  - Update the secondary hero button text from "Our offerings" to "Our solutions" and its `to` prop to `/solutions`.
-  - Update all four bento-card "Learn more" links from `/offerings` to `/solutions`.
-  - Update the `import transitionImg from "@/assets/offerings/..."` comment/path only if needed; the asset folder name can stay as-is (it refers to image content, not page naming).
-  - Update section comments from "OFFERINGS BENTO" to "SOLUTIONS BENTO" for code clarity.
-
-D. Testimonials component
-- `src/components/testimonials.tsx`: add a centered line below the progress dots reading "Client satisfaction is 5 stars", rendered with five gold star icons (e.g. Lucide `Star` filled) and small uppercase eyebrow-style text, matching the existing dark design system.
-
-E. Verification
-- Run the dev build/typecheck to confirm the route tree regenerates and no broken imports remain.
-- Spot-check the homepage and /solutions route in the preview for correct labels and the new testimonial line.
-
-Out of scope (unless you ask)
-- Adding a redirect from the old `/offerings` URL to `/solutions`.
-- Renaming the `src/assets/offerings/` image folder.
+## Technical
+- `src/components/actd-mark.tsx` (inline and stacked variants). The fade-in uses an IntersectionObserver with an opacity/translate transition that matches the existing easing.
+- Edits go in `src/lib/assets.ts`, `src/routes/index.tsx`, `src/routes/about.tsx`, `src/routes/solutions.tsx` and `src/components/site-footer.tsx`.
