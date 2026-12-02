@@ -277,12 +277,12 @@ function AboutBody() {
               width={56}
               height={56}
               loading="lazy"
-              className="h-14 w-14 shrink-0 object-contain opacity-80 grayscale-[60%]"
+              className="h-14 w-14 shrink-0 object-contain"
             />
             <div>
               <Eyebrow tone="faint">Credentials &amp; recognition</Eyebrow>
               <p className="mt-4 max-w-[720px] text-[16px] leading-[1.7] text-[color:var(--text-dim)] md:text-[17px]">
-                Visionnaire Leadership Academy is accredited at firm level by the American Council
+                Visionnaire Leadership Academy is accredited by the American Council
                 of Training and Development (ACTD). The accreditation holds our programmes to
                 international standards for design, delivery and evaluation.
               </p>

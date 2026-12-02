@@ -31,7 +31,7 @@ export function ActdTrustRow() {
       ref={ref}
       className={`mb-12 flex flex-col items-center justify-center gap-3 text-center transition-all duration-700 ease-out sm:flex-row ${shown ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
     >
-      <img src={assets.brand.actd} alt={ALT} width={28} height={28} className="h-7 w-7 object-contain opacity-70 grayscale" />
+      <img src={assets.brand.actd} alt={ALT} width={28} height={28} className="h-7 w-7 object-contain" />
       <span className="text-[13px] text-[color:var(--text-faint)]">
         Accredited by the American Council of Training and Development
       </span>
