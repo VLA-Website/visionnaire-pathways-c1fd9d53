@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GoldSection, GoldEyebrow, NumberedRow } from "@/components/gold-section";
 import { assets } from "@/lib/assets";
+import { ActdMark } from "@/components/actd-mark";
 
 export const Route = createFileRoute("/solutions")({
   head: () => ({
@@ -177,6 +178,7 @@ function Solutions() {
             into a broader mandate. All of them run on the same principle: we design the system
             before we form the leaders within it.
           </p>
+          <ActdMark className="mt-8" />
         </Container>
       </section>
 

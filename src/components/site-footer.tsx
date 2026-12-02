@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { VlaLogo } from "./vla-logo";
+import { ActdMark } from "./actd-mark";
 
 export function SiteFooter() {
   return (
@@ -75,6 +76,9 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-[color:var(--gold)]/40">
+        <div className="mx-auto max-w-[1240px] px-6 pt-6 md:px-12">
+          <ActdMark label="Accredited by ACTD" />
+        </div>
         <div className="mx-auto max-w-[1240px] px-6 py-6 text-[13px] text-[color:var(--text-faint)] md:px-12">
           © 2026 Visionnaire Leadership Academy. All rights reserved.
         </div>

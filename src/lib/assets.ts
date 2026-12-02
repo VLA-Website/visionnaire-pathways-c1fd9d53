@@ -4,6 +4,7 @@ const cloudinary =
 export const assets = {
   brand: {
     logo: `${cloudinary}/v1785618639/vla/vla-logo-alt.png`,
+    actd: "/img/actd.png",
     submark: `${cloudinary}/v1785618644/vla/vla-submark.png`,
   },
   home: {

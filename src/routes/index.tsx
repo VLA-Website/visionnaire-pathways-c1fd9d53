@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import { LogoMarquee } from "@/components/logo-marquee";
+import { ActdMark, ActdTrustRow } from "@/components/actd-mark";
 import { Testimonials } from "@/components/testimonials";
 import { IndustryMarquee } from "@/components/industry-marquee";
 import { assets } from "@/lib/assets";
@@ -186,6 +187,7 @@ function Home() {
               <div className="mt-1 text-[12px] text-[color:var(--text-faint)]">
                 Across corporations, boards, and institutions.
               </div>
+              <ActdMark className="mt-3" />
             </div>
           </div>
 
@@ -250,6 +252,7 @@ function Home() {
       {/* 3. CLIENT LOGOS STRIP */}
       <section className="bg-[color:var(--charcoal)] py-[72px] md:py-[100px]">
         <Container>
+          <ActdTrustRow />
           <Eyebrow tone="faint">Trusted by</Eyebrow>
           <LogoMarquee />
         </Container>
@@ -370,7 +373,7 @@ function Home() {
               },
               {
                 t: "Rigour and accountability",
-                d: "Interventions built to be measured, evaluated, and iterated, not experienced once.",
+                d: "Interventions built to be measured, evaluated, and iterated, not experienced once. Visionnaire Leadership Academy is an ACTD-accredited firm, held to international standards for training and development.",
               },
             ].map((item, i) => (
               <div

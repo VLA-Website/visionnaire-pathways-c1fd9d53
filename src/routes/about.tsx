@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Building2, Users, TrendingUp, Landmark, Eye, Target } from "lucide-react";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import { LogoMarquee } from "@/components/logo-marquee";
+import { ActdMark } from "@/components/actd-mark";
 import { assets } from "@/lib/assets";
 
 export const Route = createFileRoute("/about")({
@@ -266,6 +267,30 @@ function AboutBody() {
         </Container>
       </section>
 
+      {/* 2d. CREDENTIALS */}
+      <section className="bg-[color:var(--charcoal)] pb-[72px] md:pb-[100px]">
+        <Container>
+          <div className="flex flex-col gap-6 border-t border-[color:var(--line-dark)] pt-12 md:flex-row md:items-start md:gap-10">
+            <img
+              src={assets.brand.actd}
+              alt="ACTD accreditation badge"
+              width={56}
+              height={56}
+              loading="lazy"
+              className="h-14 w-14 shrink-0 object-contain opacity-80 grayscale-[60%]"
+            />
+            <div>
+              <Eyebrow tone="faint">Credentials &amp; recognition</Eyebrow>
+              <p className="mt-4 max-w-[720px] text-[16px] leading-[1.7] text-[color:var(--text-dim)] md:text-[17px]">
+                Visionnaire Leadership Academy is accredited at firm level by the American Council
+                of Training and Development (ACTD). The accreditation holds our programmes to
+                international standards for design, delivery and evaluation.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       {/* 3. METHODOLOGY */}
       <section className="bg-[color:var(--charcoal-deep)] py-[72px] md:py-[130px]">
         <Container>
@@ -294,7 +319,7 @@ function AboutBody() {
               },
               {
                 t: "Rigour and accountability",
-                d: "Interventions built to be measured, not just experienced.",
+                d: "Interventions built to be measured, not just experienced. Visionnaire Leadership Academy is an ACTD-accredited firm, held to international standards for training and development.",
               },
             ].map((item, i) => (
               <li
