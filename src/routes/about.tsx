@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { Building2, Users, TrendingUp, Landmark, Eye, Target } from "lucide-react";
+import { Building2, Users, TrendingUp, Landmark, Eye, Target, ArrowUpRight } from "lucide-react";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import { LogoMarquee } from "@/components/logo-marquee";
 import { ActdMark } from "@/components/actd-mark";
@@ -450,7 +450,7 @@ function AboutBody() {
               to="/contact"
               className="inline-flex items-center gap-2 bg-white px-6 py-[14px] text-[14px] font-medium text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--gold)]"
             >
-              Book a discovery call <span aria-hidden>↗</span>
+              Book a discovery call <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
             </Link>
           </div>
         </Container>

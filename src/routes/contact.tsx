@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { GoldSection } from "@/components/gold-section";
 import { WEB3FORMS_ACCESS_KEY } from "@/lib/config";
 
@@ -287,7 +288,7 @@ function ContactPage() {
                       className="inline-flex items-center gap-2 bg-white px-7 py-[14px] text-[14px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--gold)] disabled:opacity-60"
                       style={{ borderRadius: 0 }}
                     >
-                      {submitting ? "Sending" : "Book a discovery call"} <span aria-hidden>↗</span>
+                      {submitting ? "Sending" : "Book a discovery call"} <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
                     </button>
                   </div>
                 </form>

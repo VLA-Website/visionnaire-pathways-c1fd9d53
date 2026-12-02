@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef } from "react";
-import { Building2, Users, TrendingUp, Landmark } from "lucide-react";
+import { ArrowUpRight, Building2, Users, TrendingUp, Landmark } from "lucide-react";
 import { GoldSection, GoldEyebrow, IconTile } from "@/components/gold-section";
 import { LogoMarquee } from "@/components/logo-marquee";
 import { ActdMark, ActdTrustRow } from "@/components/actd-mark";
@@ -70,7 +70,8 @@ const PrimaryDark = ({
     hash={hash}
     className="inline-flex items-center gap-2 bg-white px-6 py-[14px] text-[14px] font-medium text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--gold)]"
   >
-    {children} <span aria-hidden>↗</span>
+    {children}
+    <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
   </Link>
 );
 
@@ -79,7 +80,8 @@ const SecondaryDark = ({ to, children }: { to: string; children: React.ReactNode
     to={to}
     className="inline-flex items-center gap-2 border border-[color:var(--line-dark)] px-6 py-[14px] text-[14px] font-medium text-white transition-colors duration-200 hover:border-white hover:bg-white/5"
   >
-    {children} <span aria-hidden>↗</span>
+    {children}
+    <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
   </Link>
 );
 
@@ -89,7 +91,8 @@ const BentoCta = ({ to, hash, children }: { to: string; hash?: string; children:
     hash={hash}
     className="inline-flex items-center gap-2 bg-[color:var(--vla-black)] px-6 py-[14px] text-[14px] font-medium text-white transition-colors duration-200 hover:text-[color:var(--gold)]"
   >
-    {children} <span aria-hidden>↗</span>
+    {children}
+    <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
   </Link>
 );
 

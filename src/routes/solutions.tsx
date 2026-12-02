@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import { GoldSection, GoldEyebrow, NumberedRow } from "@/components/gold-section";
 import { assets } from "@/lib/assets";
 import { ActdMark } from "@/components/actd-mark";
@@ -455,7 +456,7 @@ function Solutions() {
               to="/contact"
               className="inline-flex items-center gap-2 bg-white px-6 py-[14px] text-[14px] font-medium text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--gold)]"
             >
-              Book a discovery call <span aria-hidden>↗</span>
+              Book a discovery call <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
             </Link>
           </div>
         </Container>

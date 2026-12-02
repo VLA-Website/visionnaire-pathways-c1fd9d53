@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
 import { VlaLogo } from "./vla-logo";
 
 const links = [
@@ -121,7 +121,7 @@ export function SiteNav() {
             to="/contact"
             className="ml-2 inline-flex items-center justify-center gap-2 border border-white/70 px-5 py-[10px] text-[13px] font-medium text-white transition-colors duration-200 hover:bg-white hover:text-[color:var(--charcoal)]"
           >
-            Book a discovery call <span aria-hidden>↗</span>
+            Book a discovery call <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
           </Link>
         </nav>
 
@@ -246,7 +246,7 @@ export function SiteNav() {
               onClick={handleNavigate}
               className="mt-8 inline-flex w-full items-center justify-center gap-2 bg-[color:var(--gold)] px-7 py-[16px] text-[15px] font-medium text-[color:var(--charcoal)] transition-colors hover:bg-[color:var(--gold-chrome)]"
             >
-              Book a discovery call <span aria-hidden>↗</span>
+              Book a discovery call <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
             </Link>
 
             {/* Footer */}

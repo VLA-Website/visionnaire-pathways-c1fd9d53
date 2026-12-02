@@ -9,6 +9,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -30,7 +31,7 @@ function NotFoundComponent() {
             to="/"
             className="inline-flex items-center justify-center bg-white px-7 py-[14px] text-[15px] font-semibold text-[color:var(--charcoal)] transition-colors duration-200 hover:bg-[color:var(--gold)]"
           >
-            Go home ↗
+            Go home <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
           </Link>
         </div>
       </div>
